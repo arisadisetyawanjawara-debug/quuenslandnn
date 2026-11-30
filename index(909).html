@@ -206,7 +206,7 @@ function refreshAccessState(){
  if(start) start.disabled=locked;
  if(message){
   message.classList.toggle("show",locked || isAdminMode());
-  message.innerHTML=locked ? "<strong>BATAS PENGISIAN HARI INI TERCAPAI</strong>Wawancara dari browser ini sudah diselesaikan hari ini. Website ini hanya dapat diisi satu kali sehari. Silakan kembali besok setelah pukul 00.00 WIB." : (isAdminMode() ? "<strong>MODE ADMIN AKTIF</strong>Anda dapat mengisi wawancara berkali-kali. Pengisian admin tidak mengaktifkan batas harian." : "");
+  message.innerHTML=locked ? "<strong>TERIMAKASIH TELAH WAWANCARA DENGAN KAMI</strong>." : (isAdminMode() ? "<strong>career portal AKTIF</strong>Anda dapat mengisi wawancara berkali-kali. Pengisian admin tidak mengaktifkan batas harian." : "");
  }
  if(adminBtn) adminBtn.textContent=isAdminMode()?"Keluar Mode Admin":"Mode Admin";
 }
