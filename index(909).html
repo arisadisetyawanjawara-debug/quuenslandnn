@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111315">
+<title>KROVAN BAKERY — Career Portal</title>
+<style>
+:root{--ink:#151719;--muted:#72777b;--line:#e7e8e8;--paper:#fff;--soft:#f5f6f6;--red:#c62832;--red-dark:#a91e28;--green:#287a55;--shadow:0 18px 55px rgba(18,22,25,.08)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f4f5f5;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.topbar{height:76px;background:#111315;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,22px);border-bottom:1px solid rgba(255,255,255,.1)}
+.brand{display:flex;align-items:center;gap:13px;letter-spacing:.13em;font-weight:800;font-size:15px}
+.brand-mark{width:34px;height:34px;border:1px solid rgba(255,255,255,.5);display:grid;place-items:center;font-size:12px;letter-spacing:0;position:relative}
+.brand-mark:before{content:"";position:absolute;left:0;bottom:0;width:33%;height:4px;background:var(--red)}
+.brand small{display:block;font-size:8px;font-weight:500;letter-spacing:.28em;color:#aeb2b5;margin-top:4px}
+.top-meta{font-size:11px;color:#c5c8ca;letter-spacing:.12em;text-transform:uppercase}
+.top-actions{display:flex;align-items:center;gap:14px}.admin-btn{border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;padding:9px 12px;font-size:9px;letter-spacing:.08em;text-transform:uppercase}.admin-btn:hover{background:rgba(255,255,255,.1)}
+.access-message{display:none;max-width:620px;margin-top:18px;padding:13px 16px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#f0dfe0;font-size:11px;line-height:1.7}.access-message.show{display:block}.access-message strong{display:block;color:#fff;margin-bottom:3px}
+.hero{background:#111315;color:white;min-height:390px;padding:64px max(7vw,24px) 70px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(255,255,255,.09);border-radius:50%;right:8%;top:-150px;box-shadow:0 0 0 45px rgba(255,255,255,.018),0 0 0 90px rgba(255,255,255,.014)}
+.hero-inner{max-width:1120px;margin:auto;position:relative;z-index:1}
+.eyebrow{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#e45b63;font-weight:700;display:flex;align-items:center;gap:12px}
+.eyebrow:before{content:"";width:28px;height:1px;background:var(--red)}
+.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.04;letter-spacing:-.055em;font-weight:650;max-width:760px;margin:23px 0 18px}
+.hero h1 span{color:#e04a54}
+.hero p{max-width:610px;color:#b8bdc0;line-height:1.8;font-size:14px;margin:0}
+.hero-foot{display:flex;align-items:center;gap:22px;margin-top:32px;flex-wrap:wrap}
+.primary{border:0;background:var(--red);color:#fff;padding:15px 22px;font-size:12px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;transition:.2s;display:inline-flex;align-items:center;gap:24px}
+.primary:hover{background:var(--red-dark);transform:translateY(-1px)}
+.primary:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.hero-note{font-size:11px;color:#969da1}
+main{max-width:1120px;margin:-1px auto 70px;padding:0 24px;position:relative;z-index:2}
+.intro-strip{background:white;border:1px solid var(--line);padding:21px 26px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;box-shadow:var(--shadow)}
+.info{display:flex;align-items:center;gap:12px}
+.info-icon{width:36px;height:36px;background:#f7eeee;color:var(--red);display:grid;place-items:center;font-size:15px}
+.info strong{font-size:11px;display:block;margin-bottom:4px}
+.info span{font-size:10px;color:var(--muted)}
+.workspace{margin-top:36px;display:grid;grid-template-columns:265px minmax(0,1fr);gap:24px;align-items:start}
+.sidebar,.panel{background:white;border:1px solid var(--line);box-shadow:var(--shadow)}
+.sidebar{padding:25px 20px;position:sticky;top:18px}
+.side-title{font-size:9px;font-weight:800;letter-spacing:.2em;color:#92979a;text-transform:uppercase;margin:0 0 20px}
+.step-list{list-style:none;padding:0;margin:0}
+.step-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid #f0f1f1;color:#9a9fa2}
+.step-num{width:26px;height:26px;border:1px solid #e1e3e3;display:grid;place-items:center;font-size:10px;flex:none;font-weight:700}
+.step-copy b{display:block;font-size:11px;color:#53595d;margin:2px 0 4px;font-weight:700}
+.step-copy span{font-size:9px;line-height:1.4;display:block}
+.step-item.active .step-num{background:var(--red);border-color:var(--red);color:white}
+.step-item.active .step-copy b{color:var(--ink)}
+.step-item.done .step-num{background:#e8f3ed;border-color:#d0e6d9;color:var(--green)}
+.privacy{margin-top:24px;padding:14px;background:#f7f8f8;font-size:10px;color:#777e82;line-height:1.6}
+.privacy strong{display:block;color:#454b4f;margin-bottom:4px}
+.panel{padding:clamp(23px,4vw,42px);min-height:550px}
+.panel-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:28px}
+.kicker{font-size:9px;letter-spacing:.2em;color:var(--red);font-weight:800;text-transform:uppercase}
+.panel h2{font-size:26px;letter-spacing:-.04em;margin:9px 0 7px}
+.panel-head p{font-size:12px;color:var(--muted);line-height:1.65;margin:0;max-width:470px}
+.stage-count{font-size:10px;letter-spacing:.12em;color:#8c9295;white-space:nowrap;padding-top:4px}
+.progress-wrap{margin:0 0 30px}
+.progress-label{display:flex;justify-content:space-between;font-size:9px;color:#8b9194;margin-bottom:9px;letter-spacing:.08em;text-transform:uppercase}
+.progress{height:4px;background:#eceeee;overflow:hidden}
+.progress-fill{height:100%;background:var(--red);width:0;transition:width .35s ease}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:19px 16px}
+.field{min-width:0}
+.field.full{grid-column:1/-1}
+label{display:block;font-size:11px;font-weight:700;margin-bottom:8px;color:#343a3d}
+.required{color:var(--red);margin-left:3px}
+input,textarea,select{width:100%;border:1px solid #dfe2e2;background:#fff;padding:13px 14px;color:var(--ink);font-size:12px;outline:none;border-radius:0;transition:border .2s,box-shadow .2s}
+input:focus,textarea:focus,select:focus{border-color:#aeb4b6;box-shadow:0 0 0 3px rgba(198,40,50,.07)}
+textarea{resize:vertical;min-height:94px;line-height:1.6}
+input::placeholder,textarea::placeholder{color:#a8adaf}
+.hint{font-size:9px;color:#92989b;margin-top:6px;line-height:1.5}
+.error{font-size:10px;color:var(--red);margin-top:6px;display:none}
+.field.invalid input,.field.invalid textarea,.field.invalid select{border-color:var(--red)}
+.field.invalid .error{display:block}
+.actions{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:32px;padding-top:22px;gap:12px}
+.secondary{background:white;border:1px solid #dfe2e2;color:#555d61;padding:14px 18px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.secondary:hover{background:#f7f8f8}
+.action-right{display:flex;gap:10px;align-items:center}
+.text-button{border:0;background:none;color:#747b7f;font-size:11px;padding:10px}
+.hidden{display:none!important}
+.confirm-list{display:grid;gap:12px}
+.confirm-card{border:1px solid var(--line);padding:17px 18px}
+.confirm-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.confirm-top strong{font-size:12px}
+.edit-link{border:0;background:none;color:var(--red);font-size:10px;font-weight:800}
+.confirm-answer{font-size:11px;color:#747b7f;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.notice{background:#f8f4f4;border-left:3px solid var(--red);padding:14px 16px;color:#686e72;font-size:10px;line-height:1.7;margin:22px 0}
+.completion{text-align:center;max-width:580px;margin:35px auto;padding:24px 0}
+.success-mark{width:64px;height:64px;border:1px solid #d5e7dc;background:#f1f8f4;color:var(--green);display:grid;place-items:center;border-radius:50%;font-size:26px;margin:0 auto 24px}
+.completion h2{font-size:34px;margin:12px 0;letter-spacing:-.05em}
+.completion p{font-size:13px;color:#777f83;line-height:1.8}
+.completion .brand-end{font-weight:850;letter-spacing:.18em;font-size:12px;margin-bottom:25px}
+.completion .primary{margin-top:15px;text-decoration:none}
+.registration-box{margin:22px auto 8px;max-width:390px;padding:16px;border:1px solid var(--line);background:#fafafa;text-align:left}
+.registration-label{font-size:9px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#858b8e;margin-bottom:9px}
+.registration-row{display:flex;align-items:center;gap:9px}
+.registration-code{flex:1;min-width:0;font-size:15px;font-weight:800;letter-spacing:.08em;color:var(--ink);overflow-wrap:anywhere}
+.copy-registration{border:1px solid #dfe2e2;background:#fff;color:#42494d;padding:10px 12px;font-size:10px;font-weight:800;white-space:nowrap}
+.copy-registration:hover{background:#f0f1f1}
+.copy-status{font-size:9px;color:var(--green);margin-top:8px;min-height:13px}
+.footer{max-width:1120px;margin:0 auto;padding:0 24px 30px;color:#92989b;font-size:9px;display:flex;justify-content:space-between;gap:15px;letter-spacing:.04em}
+.footer b{color:#4d5458;letter-spacing:.12em}
+@media(max-width:760px){
+ .topbar{height:65px;padding:0 14px}.top-meta{font-size:8px}.top-actions{gap:8px}.admin-btn{padding:8px 9px;font-size:8px}
+ .hero{padding:53px 23px 75px;min-height:370px}.hero h1{font-size:43px}.hero p{font-size:12px}
+ main{padding:0 14px}.intro-strip{grid-template-columns:1fr;gap:15px;padding:18px 20px}
+ .workspace{grid-template-columns:1fr;gap:14px;margin-top:20px}
+ .sidebar{position:static;padding:18px 16px}
+ .side-title{margin-bottom:12px}
+ .step-list{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+ .step-item{border:0;padding:7px 2px;gap:7px;align-items:center}
+ .step-num{width:23px;height:23px;font-size:9px}
+ .step-copy b{font-size:9px;margin:0}.step-copy span{display:none}
+ .privacy{margin-top:12px;padding:10px;font-size:9px}
+ .panel{padding:23px 18px;min-height:0}
+ .panel-head{margin-bottom:22px}.panel h2{font-size:23px}.panel-head p{font-size:11px}
+ .stage-count{font-size:9px}
+ .fields{grid-template-columns:1fr;gap:16px}.field.full{grid-column:auto}
+ .actions{margin-top:24px}.primary,.secondary{padding:13px 14px;font-size:10px}
+ .footer{padding:0 17px 22px;flex-direction:column}
+}
+@media(max-width:380px){.hero h1{font-size:36px}.top-meta{display:none}.step-list{grid-template-columns:repeat(2,1fr)}.action-right{gap:4px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">KB</div><div>KROVAN BAKERY<small>CAREER &amp; RECRUITMENT</small></div></div>
+  <div class="top-actions"><div class="top-meta">Germany · International Careers</div><button class="admin-btn" id="adminModeBtn" type="button">Mode Admin</button></div>
+</header>
+
+<section class="hero" id="home">
+ <div class="hero-inner">
+  <div class="eyebrow">Career opportunities · Germany</div>
+  <h1>Build your future.<br><span>Shape something</span> real.</h1>
+  <p>KROVAN BAKERY menghadirkan portal wawancara bagi kandidat Indonesia yang tertarik mengenal peluang kerja di lingkungan industri bakery Jerman.</p>
+  <div class="hero-foot">
+   <button class="primary" id="startBtn" type="button">Mulai Wawancara <span aria-hidden="true">↗</span></button>
+   <span class="hero-note">6 tahapan · Isian dapat ditinjau sebelum selesai</span>
+  </div>
+  <div class="access-message" id="accessMessage" aria-live="polite"></div>
+ </div>
+</section>
+
+<main>
+ <section class="intro-strip" aria-label="Informasi portal">
+  <div class="info"><div class="info-icon">⌖</div><div><strong>Jerman</strong><span>Lingkungan industri bakery</span></div></div>
+  <div class="info"><div class="info-icon">◎</div><div><strong>Kandidat Indonesia</strong><span>Portal wawancara berbahasa Indonesia</span></div></div>
+  <div class="info"><div class="info-icon">◷</div><div><strong>Fleksibel</strong><span>Isi sesuai waktu dan kesiapan Anda</span></div></div>
+ </section>
+
+ <section class="workspace hidden" id="workspace">
+  <aside class="sidebar">
+   <p class="side-title">Interview progress</p>
+   <ol class="step-list" id="stepList"></ol>
+   <div class="privacy"><strong>mohon jawab dengan kejujuran</strong></div>
+  </aside>
+  <section class="panel" id="interviewPanel" aria-live="polite"></section>
+ </section>
+
+ <section class="workspace hidden" id="completeWorkspace">
+  <section class="panel" style="grid-column:1/-1">
+   <div class="completion">
+    <div class="brand-end">KROVAN BAKERY</div>
+    <div class="success-mark">✓</div>
+    <div class="kicker">Interview completed</div>
+    <h2>Terima kasih.</h2>
+    <p>Anda telah menyelesaikan seluruh tahapan wawancara KROVAN BAKERY</p>
+    <div class="registration-box">
+     <div class="registration-label">Kode Registrasi Anda</div>
+     <div class="registration-row">
+      <span class="registration-code" id="registrationCode">—</span>
+      <button class="copy-registration" id="copyRegistrationBtn" type="button">Salin Kode</button>
+     </div>
+     <div class="copy-status" id="copyRegistrationStatus" aria-live="polite"></div>
+    </div>
+    <a class="primary" id="companyLink" href="#" target="_blank" rel="noopener noreferrer">Kunjungi Website Perusahaan Kami <span aria-hidden="true">↗</span></a>
+   </div>
+  </section>
+ </section>
+</main>
+<footer class="footer"><span><b>KROVAN BAKERY</b> &nbsp; CAREER PORTAL</span><span>INTERVIEW EXPERIENCE · INDONESIA / GERMANY</span></footer>
+
+<script>
+/* GANTI URL DI BAWAH INI DENGAN ALAMAT WEBSITE PERUSAHAAN */
+const COMPANY_WEBSITE_URL = "https://example.com";
+
+/* PENGATURAN AKSES HARIAN */
+/* GANTI PIN INI SEBELUM WEBSITE DIPUBLIKASIKAN. PIN DI HTML STATIS BUKAN KEAMANAN KUAT. */
+const ADMIN_PIN = "KROVAN-ADMIN-2026";
+const DAILY_LOCK_KEY = "krovan_interview_completed_date_v1";
+const ADMIN_SESSION_KEY = "krovan_admin_mode_v1";
+function jakartaDateKey(){
+ return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Jakarta",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+}
+function isAdminMode(){return sessionStorage.getItem(ADMIN_SESSION_KEY)==="1";}
+function isLockedToday(){return !isAdminMode() && localStorage.getItem(DAILY_LOCK_KEY)===jakartaDateKey();}
+function refreshAccessState(){
+ const locked=isLockedToday();
+ const start=document.getElementById("startBtn");
+ const message=document.getElementById("accessMessage");
+ const adminBtn=document.getElementById("adminModeBtn");
+ if(start) start.disabled=locked;
+ if(message){
+  message.classList.toggle("show",locked || isAdminMode());
+  message.innerHTML=locked ? "<strong>BATAS PENGISIAN HARI INI TERCAPAI</strong>Wawancara dari browser ini sudah diselesaikan hari ini. Website ini hanya dapat diisi satu kali sehari. Silakan kembali besok setelah pukul 00.00 WIB." : (isAdminMode() ? "<strong>MODE ADMIN AKTIF</strong>Anda dapat mengisi wawancara berkali-kali. Pengisian admin tidak mengaktifkan batas harian." : "");
+ }
+ if(adminBtn) adminBtn.textContent=isAdminMode()?"Keluar Mode Admin":"Mode Admin";
+}
+
+
+const stages = [
+ {title:"Identitas & Informasi Pribadi",desc:"Mari mulai dengan informasi dasar agar kami dapat memahami profil Anda.",questions:[
+  {id:"fullName",label:"Nama lengkap",type:"text",placeholder:"Sesuai identitas resmi",required:true},
+  {id:"birthDate",label:"Tanggal lahir",type:"date",required:true},
+  {id:"city",label:"Kota dan provinsi tempat tinggal",type:"text",placeholder:"Contoh: Surabaya, Jawa Timur",required:true},
+  {id:"phone",label:"Nomor telepon / WhatsApp aktif",type:"tel",placeholder:"Contoh: 08xxxxxxxxxx",required:true},
+  {id:"email",label:"Alamat email",type:"email",placeholder:"nama@email.com",required:true},
+  {id:"nationality",label:"Kewarganegaraan",type:"text",placeholder:"Contoh: Indonesia",required:true}
+ ]},
+ {title:"Pendidikan & Pengalaman Kerja",desc:"Ceritakan latar belakang pendidikan serta pengalaman profesional Anda.",questions:[
+  {id:"education",label:"Pendidikan terakhir",type:"select",options:["SD / sederajat","SMP / sederajat","SMA / SMK / sederajat","Diploma","Sarjana (S1)","Pascasarjana"],required:true},
+  {id:"major",label:"Jurusan atau bidang pendidikan",type:"text",placeholder:"Tuliskan jurusan Anda",required:true},
+  {id:"workExperience",label:"Apakah Anda memiliki pengalaman kerja?",type:"select",options:["Belum pernah bekerja","Kurang dari 1 tahun","1–2 tahun","3–5 tahun","Lebih dari 5 tahun"],required:true},
+  {id:"lastJob",label:"Pekerjaan terakhir dan nama bidang/perusahaan",type:"textarea",placeholder:"Tuliskan jika ada. Jika belum pernah bekerja, tulis “Belum ada”.",required:true,full:true},
+  {id:"responsibility",label:"Apa tugas dan tanggung jawab utama Anda sebelumnya?",type:"textarea",placeholder:"Jelaskan secara singkat pengalaman atau tanggung jawab Anda.",required:true,full:true}
+ ]},
+ {title:"Pengalaman Bakery & Produksi Makanan",desc:"Tahap ini membantu mengenali pengalaman Anda dalam produksi makanan, bakery, dan standar kebersihan.",questions:[
+  {id:"bakeryExperience",label:"Apakah Anda pernah bekerja di bakery atau pabrik makanan?",type:"select",options:["Ya, di bakery","Ya, di pabrik makanan","Ya, keduanya","Belum pernah"],required:true},
+  {id:"bakeryDuration",label:"Berapa lama pengalaman Anda di bidang tersebut?",type:"select",options:["Belum ada pengalaman","Kurang dari 1 tahun","1–2 tahun","3–5 tahun","Lebih dari 5 tahun"],required:true},
+  {id:"bakeryTasks",label:"Pekerjaan apa yang pernah Anda lakukan?",type:"textarea",placeholder:"Contoh: menimbang bahan, mengolah adonan, memanggang, mengemas, atau kontrol kualitas.",required:true,full:true},
+  {id:"hygiene",label:"Apa yang Anda pahami tentang kebersihan dan keamanan pangan?",type:"textarea",placeholder:"Jelaskan kebiasaan atau prosedur yang menurut Anda penting.",required:true,full:true}
+ ]},
+ {title:"Kemampuan Bahasa",desc:"Kami ingin mengetahui kemampuan komunikasi Anda untuk mendukung adaptasi di lingkungan kerja internasional.",questions:[
+  {id:"german",label:"Bagaimana kemampuan bahasa Jerman Anda saat ini?",type:"select",options:["Belum bisa","Dasar (A1)","Dasar (A2)","Menengah (B1)","Menengah atas (B2)","Mahir (C1 atau lebih)"],required:true},
+  {id:"english",label:"Bagaimana kemampuan bahasa Inggris Anda?",type:"select",options:["Belum bisa","Dasar","Menengah","Mahir"],required:true},
+  {id:"languageStudy",label:"Apakah saat ini Anda sedang belajar bahasa Jerman?",type:"select",options:["Ya, secara rutin","Ya, sesekali","Belum, tetapi bersedia belajar","Tidak"],required:true},
+  {id:"communication",label:"Bagaimana cara Anda mengatasi kesulitan komunikasi dengan rekan kerja?",type:"textarea",placeholder:"Ceritakan pendekatan yang akan Anda lakukan.",required:true,full:true}
+ ]},
+ {title:"Kesiapan Bekerja di Jerman",desc:"Ceritakan kesiapan Anda menghadapi lingkungan kerja, budaya, dan kehidupan baru di Jerman.",questions:[
+  {id:"relocation",label:"Apakah Anda bersedia tinggal dan bekerja di Jerman?",type:"select",options:["Ya, bersedia","Masih mempertimbangkan","Belum bersedia"],required:true},
+  {id:"availability",label:"Kapan Anda dapat mulai bekerja jika seluruh proses resmi terpenuhi?",type:"select",options:["Segera","Dalam 1–3 bulan","Dalam 3–6 bulan","Lebih dari 6 bulan","Belum dapat memastikan"],required:true},
+  {id:"adaptation",label:"Bagaimana Anda akan beradaptasi dengan cuaca, budaya, dan aturan kerja di Jerman?",type:"textarea",placeholder:"Jelaskan kesiapan dan rencana adaptasi Anda.",required:true,full:true},
+  {id:"shift",label:"Apakah Anda bersedia bekerja dengan sistem shift jika dibutuhkan?",type:"select",options:["Ya","Ya, dengan penyesuaian","Tidak"],required:true},
+  {id:"documents",label:"Apakah Anda memiliki paspor yang masih berlaku?",type:"select",options:["Ya","Belum","Sedang dalam proses"],required:true}
+ ]},
+ {title:"Motivasi & Komitmen",desc:"Bagikan alasan, tujuan, dan nilai kerja yang akan Anda bawa sebagai bagian dari tim.",questions:[
+  {id:"motivation",label:"Mengapa Anda tertarik bekerja di bidang bakery di Jerman?",type:"textarea",placeholder:"Ceritakan alasan utama Anda.",required:true,full:true},
+  {id:"strength",label:"Apa kelebihan yang dapat Anda kontribusikan kepada tim?",type:"textarea",placeholder:"Contoh: disiplin, teliti, kerja sama, atau cepat belajar.",required:true,full:true},
+  {id:"challenge",label:"Bagaimana Anda menghadapi tekanan atau pekerjaan yang berulang?",type:"textarea",placeholder:"Berikan contoh atau pendekatan Anda.",required:true,full:true},
+  {id:"goal",label:"Apa tujuan profesional Anda dalam 3–5 tahun ke depan?",type:"textarea",placeholder:"Ceritakan tujuan dan harapan Anda.",required:true,full:true},
+  {id:"commitment",label:"Apakah ada hal lain yang ingin Anda sampaikan kepada tim rekrutmen?",type:"textarea",placeholder:"Opsional — tuliskan informasi tambahan jika ada.",required:false,full:true}
+ ]}
+];
+
+let currentStage = 0;
+const answers = {};
+const workspace = document.getElementById("workspace");
+const panel = document.getElementById("interviewPanel");
+const stepList = document.getElementById("stepList");
+
+function escapeHTML(value){
+ return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function renderSteps(){
+ stepList.innerHTML = stages.map((stage,i)=>`
+  <li class="step-item ${i===currentStage?"active":i<currentStage?"done":""}">
+   <span class="step-num">${i<currentStage?"✓":String(i+1).padStart(2,"0")}</span>
+   <span class="step-copy"><b>${stage.title}</b><span>${i===currentStage?"Sedang dikerjakan":i<currentStage?"Selesai":"Belum dimulai"}</span></span>
+  </li>`).join("");
+}
+function fieldMarkup(q){
+ const value = answers[q.id] ?? "";
+ const required = q.required ? '<span class="required">*</span>' : "";
+ let control = "";
+ if(q.type==="textarea"){
+  control = `<textarea id="${q.id}" name="${q.id}" placeholder="${escapeHTML(q.placeholder||"")}" ${q.required?"required":""}>${escapeHTML(value)}</textarea>`;
+ } else if(q.type==="select"){
+  control = `<select id="${q.id}" name="${q.id}" ${q.required?"required":""}><option value="">Pilih jawaban</option>${q.options.map(o=>`<option value="${escapeHTML(o)}" ${value===o?"selected":""}>${escapeHTML(o)}</option>`).join("")}</select>`;
+ } else {
+  control = `<input id="${q.id}" name="${q.id}" type="${q.type}" value="${escapeHTML(value)}" placeholder="${escapeHTML(q.placeholder||"")}" ${q.required?"required":""} ${q.type==="email"?'autocomplete="email"':""}>`;
+ }
+ return `<div class="field ${q.full?"full":""}" data-field="${q.id}"><label for="${q.id}">${q.label}${required}</label>${control}<div class="error">Mohon isi jawaban ini dengan benar.</div></div>`;
+}
+function saveCurrent(){
+ const stage = stages[currentStage];
+ stage.questions.forEach(q=>{
+  const el = document.getElementById(q.id);
+  if(el) answers[q.id] = el.value.trim();
+ });
+}
+function renderStage(){
+ const stage = stages[currentStage];
+ renderSteps();
+ const progress = Math.round((currentStage/stages.length)*100);
+ panel.innerHTML = `
+  <div class="panel-head"><div><div class="kicker">Tahap ${String(currentStage+1).padStart(2,"0")} · Interview</div><h2>${stage.title}</h2><p>${stage.desc}</p></div><div class="stage-count">${String(currentStage+1).padStart(2,"0")} / 06</div></div>
+  <div class="progress-wrap"><div class="progress-label"><span>Progress wawancara</span><span>${progress}%</span></div><div class="progress"><div class="progress-fill" style="width:${progress}%"></div></div></div>
+  <form id="stageForm" novalidate><div class="fields">${stage.questions.map(fieldMarkup).join("")}</div>
+   <div class="actions">
+    <button type="button" class="secondary" id="backBtn" ${currentStage===0?'disabled style="opacity:.4;cursor:not-allowed"':""}>← Kembali</button>
+    <div class="action-right"><span class="hint" style="margin:0">* Wajib diisi</span><button type="submit" class="primary">${currentStage===stages.length-1?"Tinjau Jawaban":"Lanjut"} <span aria-hidden="true">→</span></button></div>
+   </div>
+  </form>`;
+ document.getElementById("backBtn").addEventListener("click",()=>{
+  if(currentStage>0){saveCurrent();currentStage--;renderStage();window.scrollTo({top:document.querySelector(".workspace").offsetTop-15,behavior:"smooth"});}
+ });
+ document.getElementById("stageForm").addEventListener("submit",e=>{
+  e.preventDefault();saveCurrent();
+  if(!validateStage())return;
+  if(currentStage<stages.length-1){currentStage++;renderStage();window.scrollTo({top:document.querySelector(".workspace").offsetTop-15,behavior:"smooth"});}
+  else renderReview();
+ });
+}
+function validateStage(){
+ let valid=true;
+ stages[currentStage].questions.forEach(q=>{
+  const el=document.getElementById(q.id), wrap=el.closest(".field");
+  let okay=true;
+  if(q.required && !el.value.trim()) okay=false;
+  if(q.type==="email" && el.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim())) okay=false;
+  wrap.classList.toggle("invalid",!okay);
+  if(!okay)valid=false;
+  el.addEventListener("input",()=>wrap.classList.remove("invalid"),{once:true});
+  el.addEventListener("change",()=>wrap.classList.remove("invalid"),{once:true});
+ });
+ if(!valid){const first=panel.querySelector(".field.invalid");if(first)first.scrollIntoView({behavior:"smooth",block:"center"});}
+ return valid;
+}
+function renderReview(){
+ renderSteps();
+ const cards=stages.map((s,i)=>`
+  <div class="confirm-card"><div class="confirm-top"><strong>${String(i+1).padStart(2,"0")} · ${s.title}</strong><button class="edit-link" type="button" data-edit="${i}">EDIT JAWABAN ↗</button></div>
+  ${s.questions.map(q=>`<div style="margin:9px 0"><div style="font-size:9px;color:#999da0;margin-bottom:3px">${q.label}</div><div class="confirm-answer">${escapeHTML(answers[q.id]||"— Belum diisi —")}</div></div>`).join("")}</div>`).join("");
+ panel.innerHTML=`
+  <div class="panel-head"><div><div class="kicker">Final review · 06 / 06</div><h2>Periksa jawaban Anda</h2><p>Pastikan informasi yang Anda isi sudah benar.</p></div></div>
+  <div class="progress-wrap"><div class="progress-label"><span>Progress wawancara</span><span>100%</span></div><div class="progress"><div class="progress-fill" style="width:100%"></div></div></div>
+  <div class="confirm-list">${cards}</div>
+  <div class="notice"><strong>:</strong> harap isi dengan teliti setiap orang hanya bisa mengisi 1x</div>
+  <div class="actions"><button type="button" class="secondary" id="reviewBack">← Kembali</button><button type="button" class="primary" id="finishBtn">Selesaikan Wawancara <span>✓</span></button></div>`;
+ panel.querySelectorAll("[data-edit]").forEach(btn=>btn.addEventListener("click",()=>{
+  currentStage=Number(btn.dataset.edit);renderStage();window.scrollTo({top:document.querySelector(".workspace").offsetTop-15,behavior:"smooth"});
+ }));
+ document.getElementById("reviewBack").addEventListener("click",()=>{currentStage=5;renderStage();});
+ document.getElementById("finishBtn").addEventListener("click",()=>{
+  const registrationCode = "KROVAN-" + jakartaDateKey().replace(/-/g,"") + "-" + Math.random().toString(36).slice(2,6).toUpperCase();
+  if(!isAdminMode()){localStorage.setItem(DAILY_LOCK_KEY,jakartaDateKey());}
+  document.getElementById("registrationCode").textContent=registrationCode;
+  document.getElementById("copyRegistrationBtn").onclick=async()=>{
+   try{
+    await navigator.clipboard.writeText(registrationCode);
+    document.getElementById("copyRegistrationStatus").textContent="Kode berhasil disalin.";
+   }catch(error){
+    const temp=document.createElement("textarea");
+    temp.value=registrationCode;document.body.appendChild(temp);temp.select();
+    document.execCommand("copy");temp.remove();
+    document.getElementById("copyRegistrationStatus").textContent="Kode berhasil disalin.";
+   }
+  };
+  document.getElementById("companyLink").href=COMPANY_WEBSITE_URL;
+  workspace.classList.add("hidden");
+  document.getElementById("completeWorkspace").classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+ });
+}
+document.getElementById("startBtn").addEventListener("click",()=>{
+ if(isLockedToday()){refreshAccessState();return;}
+ document.getElementById("home").classList.add("hidden");
+ workspace.classList.remove("hidden");
+ currentStage=0;renderStage();
+ window.scrollTo({top:workspace.offsetTop-10,behavior:"smooth"});
+});
+document.getElementById("adminModeBtn").addEventListener("click",()=>{
+ if(isAdminMode()){
+  sessionStorage.removeItem(ADMIN_SESSION_KEY);
+  refreshAccessState();
+  return;
+ }
+ const entered=prompt("Masukkan PIN Admin KROVAN BAKERY:");
+ if(entered===null)return;
+ if(entered===ADMIN_PIN){sessionStorage.setItem(ADMIN_SESSION_KEY,"1");refreshAccessState();}
+ else alert("PIN admin salah.");
+});
+refreshAccessState();
+</script>
+</body>
+</html>
