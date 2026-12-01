@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f1e9">
+<title>Krovan Bakery | Biaya Program Pelatihan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#203b30;--forest2:#315746;--cream:#f4f1e9;--white:#fffefa;--gold:#b99762;--ink:#243129;--muted:#727a71;--line:#e6e1d6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif;line-height:1.65}img{display:block;max-width:100%}.wrap{width:min(1120px,91%);margin:auto}
+header{background:var(--white);border-bottom:1px solid var(--line)}.nav{height:74px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;color:var(--forest);font-weight:700;letter-spacing:.14em;font-size:12px}.brand-mark{width:37px;height:37px;border:1px solid var(--gold);display:grid;place-items:center;font:600 22px "Playfair Display";color:var(--gold)}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.16em;margin-top:2px}.nav a:last-child{font-size:11px;letter-spacing:.1em;color:var(--forest);border-bottom:1px solid var(--gold);padding-bottom:4px}
+.intro{padding:52px 0 28px;text-align:center}.eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--gold)}h1,h2,h3{font-family:"Playfair Display",serif;font-weight:500}h1{font-size:clamp(34px,5vw,56px);line-height:1.12;letter-spacing:-.025em;margin:12px 0}.intro p{max-width:660px;margin:0 auto;color:var(--muted);font-size:14px}
+.pay-wrap{padding:12px 0 65px}.pay-card{background:var(--forest);color:#fff;border-radius:7px;padding:30px;display:grid;grid-template-columns:1fr 360px;gap:30px;align-items:center;box-shadow:0 18px 45px #203b3018}.pay-copy .eyebrow{color:#d5bb8d}.pay-copy h2{font-size:30px;line-height:1.15;margin:9px 0}.pay-copy p{color:#d6ded7;font-size:13px;max-width:480px;margin:0}.price-list{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px}.price-list span{font-size:11px;color:#e2e8e2}.price-list b{color:#fff;font-weight:600}.qr-panel{background:#fffefa;border-radius:5px;padding:17px;text-align:center;color:var(--forest)}.qr-panel small{font-size:9px;letter-spacing:.16em;font-weight:700;color:var(--gold)}.qr-panel h3{font-size:21px;margin:4px 0 12px}.qr-image{width:100%;max-width:320px;aspect-ratio:1;margin:auto;padding:8px;background:white;border:1px dashed #c8c5b9;display:grid;place-items:center}.qr-image img{width:100%;height:100%;object-fit:contain}.qr-fallback{font-size:11px;color:var(--muted);padding:15px}.qr-fallback b{display:block;font:600 18px "Playfair Display";color:var(--forest);margin-bottom:5px}.qr-panel p{font-size:10px;color:var(--muted);margin:10px 0 0}.qr-download{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;background:var(--forest);color:#fff;padding:12px 16px;border-radius:3px;font-size:11px;font-weight:700;letter-spacing:.06em}.qr-download:hover{background:var(--forest2)}
+.section{padding:65px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:25px}.section-head .eyebrow{color:var(--gold)}h2{font-size:clamp(29px,4vw,42px);line-height:1.15;margin:8px 0}.section-head p{max-width:420px;color:var(--muted);font-size:13px;margin:0}
+.about-grid{display:grid;grid-template-columns:1fr;gap:35px;align-items:center}.about-copy p{color:var(--muted);font-size:14px}.about-points{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}.point{border-top:1px solid var(--gold);padding-top:10px;font-size:12px;color:var(--forest);font-weight:600}.visual-card{min-height:280px;background:linear-gradient(135deg,#d8d3c4,#b7c2b3);position:relative;overflow:hidden;border-radius:5px;display:flex;align-items:end;padding:22px}.visual-card:before,.visual-card:after{content:"";position:absolute;border:1px solid #fff9;border-radius:50%;width:260px;height:260px;top:-75px;right:-35px}.visual-card:after{width:190px;height:190px;top:auto;right:90px;bottom:-110px}.visual-card span{position:relative;z-index:1;color:#fff;background:#203b30cc;padding:9px 13px;font-size:10px;letter-spacing:.15em}
+.gallery{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px}.photo{position:relative;min-height:230px;background:#dcd8cc;border-radius:4px;overflow:hidden}.photo img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}.photo .photo-fallback{position:absolute;inset:0;display:flex;align-items:end;padding:17px;background:linear-gradient(145deg,#d5d1c4,#9eaa9e);color:white;font-size:11px;letter-spacing:.12em}.photo:nth-child(2) .photo-fallback{background:linear-gradient(145deg,#d6c5a7,#8d9a83)}.photo:nth-child(3) .photo-fallback{background:linear-gradient(145deg,#b8c4b6,#687d6e)}.photo img:not([src=""])+.photo-fallback{display:none}
+
+.program-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.program{background:var(--white);border:1px solid var(--line);padding:22px;border-radius:4px}.program b{font:500 25px "Playfair Display";color:var(--gold)}.program h3{font-size:20px;margin:12px 0 6px}.program p{font-size:12px;color:var(--muted);margin:0}
+.info{background:#e9e5da;padding:50px 0}.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px}.info h3{font-size:23px;margin:0 0 12px}.info p{font-size:12px;color:var(--muted);margin:7px 0}.info strong{color:var(--ink)}
+footer{background:var(--forest);color:#fff;padding:25px 0}.foot{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.foot b{font-size:11px;letter-spacing:.17em}.foot small{font-size:10px;color:#d0d9d1}
+@media(max-width:760px){.nav{height:65px}.intro{padding:40px 0 20px}.pay-card{grid-template-columns:1fr;padding:22px;gap:20px}.qr-panel{max-width:320px;width:100%;margin:auto}.pay-copy h2{font-size:27px}.section{padding:48px 0}.section-head{display:block}.section-head p{margin-top:12px}.about-grid{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr}.photo:first-child{grid-column:1/-1;min-height:220px}.photo{min-height:165px}.program-grid{grid-template-columns:1fr 1fr}.info-grid{grid-template-columns:1fr;gap:22px}}
+@media(max-width:430px){.nav a:last-child{font-size:9px}.brand{font-size:10px}.brand-mark{width:33px;height:33px}.gallery{gap:9px}.program-grid{grid-template-columns:1fr}.price-list{display:grid;grid-template-columns:1fr 1fr}.section-head h2{font-size:32px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#"><span class="brand-mark">K</span><span>KROVAN BAKERY<small>BAKERY & TRAINING PROGRAMME</small></span></a>
+  <a href="#pembayaran">INFORMASI PEMBAYARAN ↓</a>
+</div></header>
+
+<!-- BAGIAN ATAS: JUDUL DAN PENJELASAN SINGKAT -->
+<section class="intro wrap">
+  <div class="eyebrow">Krovan Bakery • Training Programme</div>
+  <h1>Program Pelatihan<br>Pembuatan Roti & Bahasa</h1>
+  <p>Informasi biaya dan ketentuan pembayaran program pelatihan Krovan Bakery. Biaya yang tercantum pada halaman ini khusus untuk kegiatan pelatihan peserta.</p>
+</section>
+
+<!-- QRIS LANGSUNG SETELAH JUDUL -->
+<section class="pay-wrap wrap" id="pembayaran">
+  <div class="pay-card">
+    <div class="pay-copy">
+      <div class="eyebrow">Participant payment information</div>
+      <h2>Total Biaya Pelatihan<br>Rp600.000</h2>
+      <p>Biaya ini digunakan khusus untuk pelatihan pembuatan roti, pelatihan bahasa bagi peserta, serta konsumsi peserta selama masa pelatihan.</p>
+      <div class="price-list">
+        <span>DP awal <b>· Rp300.000</b></span>
+        <span>Pelunasan <b>· Rp300.000</b></span>
+        <span>Total <b>· Rp600.000</b></span>
+      </div>
+      <div style="margin-top:20px;padding:15px 16px;border:1px solid #ffffff55;border-radius:4px;background:#ffffff0b">
+        <div style="font-size:11px;letter-spacing:.12em;color:#d5bb8d;font-weight:700">JADWAL PEMBAYARAN</div>
+        <p style="margin:8px 0 5px;color:#fff"><strong>1. DP awal — Rp300.000</strong><br><span style="color:#d6ded7">Dibayarkan sebagai pembayaran awal untuk mengikuti program pelatihan.</span></p>
+        <p style="margin:8px 0 0;color:#fff"><strong>2. Pelunasan — Rp300.000</strong><br><span style="color:#d6ded7">Dibayarkan H-1 (satu hari sebelum) keberangkatan peserta.</span></p>
+      </div>
+      <p style="margin-top:15px;font-size:11px;color:#e5e9e5">Pembayaran Rp600.000 ini hanya untuk biaya pelatihan. Tiket perjalanan, pembuatan visa/paspor, dan uang saku peserta ditanggung oleh perusahaan Krovan Bakery sesuai ketentuan dan perjanjian tertulis program.</p>
+    </div>
+    <div class="qr-panel">
+      <small>PAYMENT QR</small>
+      <h3>QRIS Pembayaran</h3>
+      <div class="qr-image">
+        <!-- Ganti file qris-anda.png dengan foto QRIS resmi milik penyelenggara -->
+        <img src="qrcode.jpeg" alt="QRIS pembayaran" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <div class="qr-fallback" style="display:none"><b>FOTO QRIS</b>Letakkan qris-anda.png di folder yang sama dengan file HTML.</div>
+      </div>
+      <a class="qr-download" href="qris-anda.png" download="QRIS-Krovan-Bakery.png">↓ DOWNLOAD QRIS</a>
+      <p></p>
+    </div>
+  </div>
+</section>
+
+<!-- PENJELASAN PROGRAM DITARUH DI BAWAH QRIS -->
+<section class="section wrap">
+  <div class="about-grid">
+    <div class="about-copy">
+      <div class="eyebrow">About the programme</div>
+      <h2>Persiapan keterampilan sebelum keberangkatan.</h2>
+      <p>Peserta mengikuti pelatihan pembuatan roti untuk mempelajari dasar pengolahan bahan, pembuatan adonan, dan proses memanggang. Peserta juga mengikuti pelatihan bahasa untuk membekali kemampuan komunikasi dasar. Konsumsi peserta selama masa pelatihan termasuk dalam biaya program sebesar Rp600.000.</p>
+      <div class="about-points"><div class="point">Pelatihan pembuatan roti</div><div class="point">Pelatihan bahasa peserta</div><div class="point">Konsumsi selama pelatihan</div><div class="point">Pembayaran dua tahap</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERI PABRIK / FASILITAS: GANTI NAMA FILE FOTO SESUAI FOTO SENDIRI -->
+<section class="section wrap" style="padding-top:20px">
+  <div class="section-head"><div><div class="eyebrow">Participant documentation</div><h2>Dokumentasi peserta</h2></div><p>sebuah perjalanan karir.</p></div>
+  <div class="gallery">
+    <div class="photo"><img src="pelatihan.jpeg" alt="Dokumentasi peserta pertama" onerror="this.style.display='none'"><div class="photo-fallback">FOTO PESERTA 01</div></div>
+    <div class="photo"><img src="pelatihan1.jpeg" alt="Dokumentasi peserta kedua" onerror="this.style.display='none'"><div class="photo-fallback">FOTO PESERTA 02</div></div>
+    <div class="photo"><img src="pelatihan2.jpeg" alt="Dokumentasi peserta ketiga" onerror="this.style.display='none'"><div class="photo-fallback">FOTO PESERTA 03</div></div>
+     <div class="photo"><img src="pemberangkatan1.jpeg" alt="Dokumentasi peserta keempat" onerror="this.style.display='none'"><div class="photo-fallback">FOTO PESERTA 04</div></div>
+  </div>
+</section>
+
+
+<section class="section wrap" style="padding-top:20px">
+  <div class="section-head"><div><div class="eyebrow">What participants learn</div><h2>Materi pelatihan</h2></div><p>Ringkasan tiga komponen utama yang termasuk dalam program.</p></div>
+  <div class="program-grid">
+    <article class="program"><b>01</b><h3>Pelatihan pembuatan roti</h3><p>Peserta mengikuti pelatihan praktik pembuatan roti, mulai dari pengenalan bahan dan alat hingga proses pengolahan adonan dan memanggang.</p></article>
+    <article class="program"><b>02</b><h3>Pelatihan bahasa</h3><p>Peserta mengikuti pelatihan bahasa sebagai bagian dari persiapan komunikasi. Rincian bahasa dan materi mengikuti kurikulum resmi program.</p></article>
+    <article class="program"><b>03</b><h3>Konsumsi peserta</h3><p>Biaya konsumsi peserta selama masa pelatihan termasuk dalam total biaya pelatihan Rp600.000.</p></article>
+  </div>
+</section>
+
+
+<section class="info" id="kontak"><div class="wrap info-grid">
+  <div><div class="eyebrow">Organizer</div><h3>Informasi penyelenggara</h3><p><strong>Nama:</strong> Krovan Bakery</p><p><strong>Pusat perusahaan:</strong> germany</p><p><strong>Kontak resmi:</strong> krovanbakery@gmail.com</p></div>
+  <div><div class="eyebrow">Programme details</div><h3>Informasi pelatihan</h3><p><strong>Jadwal:</strong> [Tanggal 13 Desember 2026]</p><p><strong>Lokasi:</strong> [Jl. Dukuh Menanggal No. 1A, Surabaya Selatan.]</p><p><strong>:</strong></p></div>
+</div></section>
+
+<footer><div class="wrap foot"><b>KROVAN BAKERY</b><small>Informasi Program Pelatihan Peserta · © <span id="year"></span></small></div></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>
