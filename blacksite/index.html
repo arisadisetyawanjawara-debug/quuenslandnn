@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BLACKSITE</title>
+<style>
+:root{--bg:#050607;--panel:#0B0D10;--steel:#15191F;--red:#A51F2B;--mred:#641820;--fg:#D8DDE5;--dim:#707985;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--fg);font:14px/1.6 ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,"Liberation Mono",monospace}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px);animation:drift 14s linear infinite}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:49;background:radial-gradient(ellipse at 50% 40%,transparent 40%,rgba(0,0,0,.75))}
+@keyframes drift{to{background-position:0 90px}}
+.bar{display:flex;justify-content:space-between;gap:12px;padding:10px 18px;border-bottom:1px solid var(--steel);color:var(--dim);font-size:11px;letter-spacing:.12em}
+.bar b{color:var(--red);font-weight:600}
+.step{display:none;min-height:calc(100vh - 90px);padding:28px 18px;max-width:1040px;margin:0 auto;opacity:0;transform:translateY(8px);transition:opacity .6s ease,transform .6s ease}
+.step.on{display:block}.step.show{opacity:1;transform:none}
+h1,h2{margin:0;font-weight:600}
+.logo{font-size:clamp(34px,9vw,84px);letter-spacing:.34em;line-height:1;position:relative;display:inline-block}
+.logo::after{content:attr(data-t);position:absolute;left:0;top:0;color:var(--red);clip-path:inset(0 0 100% 0);animation:gl 6s infinite}
+@keyframes gl{0%,94%,100%{clip-path:inset(0 0 100% 0);transform:none}95%{clip-path:inset(30% 0 50% 0);transform:translateX(-4px)}97%{clip-path:inset(62% 0 18% 0);transform:translateX(5px)}}
+.sub{color:var(--dim);letter-spacing:.2em;font-size:12px;margin:14px 0 30px}
+.redact{display:inline-block;background:var(--red);color:transparent;user-select:none;height:.9em;vertical-align:middle;margin:0 .4em}
+.frame{border:1px solid var(--steel);background:var(--panel);position:relative}
+.frame::before{content:"";position:absolute;left:-1px;top:-1px;width:22px;height:22px;border-left:2px solid var(--red);border-top:2px solid var(--red)}
+.boot{padding:16px;min-height:200px;max-height:300px;overflow:auto;color:var(--dim);font-size:13px}
+.boot .ok{color:var(--fg)}.boot .w{color:var(--red)}
+.meter{height:2px;background:var(--steel);margin:18px 0}
+.meter i{display:block;height:100%;width:0;background:var(--red);transition:width .3s linear}
+button{font:inherit;letter-spacing:.16em;font-size:13px;background:transparent;color:var(--fg);border:1px solid var(--red);padding:13px 22px;cursor:pointer;transition:background .2s,color .2s;min-height:44px}
+button:hover:not(:disabled){background:var(--red)}button:disabled{opacity:.3;cursor:default}
+button.q{border-color:var(--steel);color:var(--dim)}button.q:hover:not(:disabled){background:var(--steel);color:var(--fg)}
+:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.h{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:22px;border-bottom:1px solid var(--steel);padding-bottom:12px}
+.h h2{font-size:clamp(18px,4vw,26px);letter-spacing:.16em}.h span{color:var(--dim);font-size:12px}
+form{display:grid;gap:18px;grid-template-columns:1fr 1fr;padding:22px}
+.f{display:flex;flex-direction:column;gap:6px}.f.w{grid-column:1/-1}
+label{font-size:11px;color:var(--dim);letter-spacing:.1em}
+input,select{font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--steel);border-bottom-color:var(--mred);padding:12px;width:100%;border-radius:0}
+input:focus,select:focus{outline:none;border-color:var(--red)}
+.err{color:var(--red);font-size:12px;min-height:1.2em}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--steel);border:1px solid var(--steel);margin-bottom:16px}
+.grid div{background:var(--panel);padding:12px;min-width:0}
+.grid small{display:block;color:var(--dim);font-size:10px;letter-spacing:.12em}
+.grid b{font-weight:500;overflow-wrap:anywhere}
+.cols{display:grid;grid-template-columns:1fr 290px;gap:16px}.side{display:flex;flex-direction:column;gap:16px;min-width:0}.cap{padding:6px 12px;border-bottom:1px solid var(--steel);font-size:10px;letter-spacing:.14em;color:var(--dim)}#net{width:100%;height:240px;display:block}#hex{margin:0;padding:10px 12px;height:150px;overflow:hidden;font-size:10.5px;line-height:1.5;color:var(--dim);white-space:pre}#hex b{color:var(--red);font-weight:400}.cur::after{content:"\2588";color:var(--red);animation:bl 1s steps(1) infinite;margin-left:2px}.asc{margin:0 0 22px;color:var(--red);font-size:11px;line-height:1.15;opacity:.85;text-shadow:0 0 10px rgba(165,31,43,.5)}#feed{padding:10px 12px;height:112px;overflow:hidden;font-size:10.5px;color:var(--dim);white-space:nowrap}body.hot::after{background:radial-gradient(ellipse at 50% 40%,rgba(165,31,43,.22),rgba(100,24,32,.75));animation:bl .7s infinite}body.hot .bar{color:var(--red)}body.hot .gate{animation:sh .35s infinite}.flash{animation:fl .5s}@keyframes fl{0%{box-shadow:0 0 0 1px var(--red) inset,0 0 24px rgba(165,31,43,.35)}100%{box-shadow:none}}
+#log{height:340px;overflow:auto;padding:14px;font-size:12.5px;scrollbar-width:thin;scrollbar-color:var(--mred) var(--bg)}
+#log div{white-space:pre-wrap;overflow-wrap:anywhere}.t{color:var(--dim)}.r{color:var(--red)}.g{color:var(--dim)}
+.tl{list-style:none;margin:0;padding:12px 14px;font-size:12px}
+.tl li{color:var(--steel);padding:3px 0 3px 16px;position:relative;transition:color .4s}
+.tl li::before{content:"";position:absolute;left:0;top:11px;width:7px;height:7px;border:1px solid currentColor}
+.tl li.d{color:var(--dim)}.tl li.d::before{background:var(--dim)}
+.tl li.c{color:var(--fg)}.tl li.c::before{background:var(--red);border-color:var(--red);animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.2}}
+.gate{text-align:center;max-width:460px;margin:6vh auto 0}
+.lock{width:68px;height:68px;margin:0 auto 20px;border:1px solid var(--red);position:relative}
+.lock::before{content:"";position:absolute;left:50%;top:-22px;width:26px;height:26px;margin-left:-14px;border:2px solid var(--red);border-bottom:0;border-radius:14px 14px 0 0}
+.lock::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:16px;margin:-8px 0 0 -3px;background:var(--red)}
+.gate h2{letter-spacing:.3em;font-size:22px}
+.gate .f{margin:22px 0 14px;text-align:left}
+.deny{color:var(--red);letter-spacing:.3em;min-height:24px;margin-top:14px;font-weight:600}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.rep{padding:22px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+.rep .k{color:var(--dim)}
+.sim{color:var(--dim);font-size:11px;text-align:center;padding:14px;letter-spacing:.08em}
+.scan{position:fixed;left:0;right:0;top:-140px;height:140px;background:linear-gradient(transparent,rgba(165,31,43,.09),transparent);z-index:48;pointer-events:none;animation:sweep 7s linear infinite}
+@keyframes sweep{to{top:100%}}
+body{animation:flk 7s infinite}@keyframes flk{0%,95%,100%{opacity:1}96%{opacity:.92}97%{opacity:1}98%{opacity:.95}}
+.gx{animation:jit .35s steps(3)}.logo.gx::after{clip-path:inset(18% 0 38% 0)!important;transform:translateX(8px)}
+@keyframes jit{25%{transform:translate(-3px,1px) skewX(5deg)}50%{transform:translate(5px,-1px)}75%{transform:translate(-2px,0) skewX(-4deg)}}
+.stamp{position:absolute;right:22px;top:18px;border:3px solid var(--red);color:var(--red);padding:6px 14px;font-weight:700;letter-spacing:.3em;font-size:15px;transform:rotate(-9deg) scale(3.2);opacity:0;animation:stp .45s .9s cubic-bezier(.2,1.4,.4,1) forwards;pointer-events:none}
+@keyframes stp{to{transform:rotate(-9deg) scale(1);opacity:.92}}
+.bc{display:block;margin-top:18px;width:100%;max-width:340px;height:46px;opacity:.8}
+@media(max-width:760px){form{grid-template-columns:1fr;padding:16px}.grid{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr}#log{height:260px}.bar span:last-child{display:none}.actions button{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="scan" aria-hidden="true"></div>
+<div class="bar"><span><b>BLACKSITE</b> // JACKPOT</span><span id="clock"></span><span id="stepName">ШАГ 01 / 05</span></div>
+
+<section class="step" id="s1">
+  <h1 class="logo" data-t="BLACKSITE">BLACKSITE</h1>
+  <div class="sub">ЭЛИТНЫЙ ПОДПОЛЬНЫЙ ТЕРМИНАЛ <span class="redact">xxxxxxxx</span></div><div class="sub cur" id="tick" style="margin:-18px 0 26px;color:var(--red)">НЕСАНКЦИОНИРОВАННЫЙ ДОСТУП ФИКСИРУЕТСЯ</div><pre class="asc" aria-hidden="true">      .-'''''-.
+    .'  ___ ___ '.
+   /   |_o| |o_|  |
+   |      ^       |
+    '.  |-|-|-| .'
+      '-._____.-'</pre>
+  <div class="frame"><div class="boot" id="boot" aria-live="polite"></div></div>
+  <div class="meter"><i id="bootBar"></i></div>
+  <button id="enter" disabled>ВОЙТИ В ТЕРМИНАЛ</button>
+</section>
+
+<section class="step" id="s2">
+  <div class="h"><h2>КОНФИГУРАЦИЯ ОПЕРАЦИИ</h2><span>indonesian server</span></div>
+  <div class="frame">
+    <form id="cfg" novalidate>
+      <div class="f"><label for="plat">TARGET WEBSITE</label><input id="plat" maxlength="60" autocomplete="off"><div class="err" data-e="plat"></div></div>
+      <div class="f"><label for="user">USERNAME</label><input id="user" maxlength="32" autocomplete="off"><div class="err" data-e="user"></div></div>
+      <div class="f"><label for="prof">OPERATOR</label><select id="prof"><option>SLOT</option><option>CASINO</option><option>MINI GAMES</option><option>Глубокий</option></select></div>
+      <div class="f"><label for="ref">TARGET JACKPOT // IDR</label><input id="ref" maxlength="40" autocomplete="off"><div class="err" data-e="ref"></div></div>
+      <div class="f w"><label for="url">TARGET URL</label><input id="url" type="url" placeholder="https://" autocomplete="off"><div class="err" data-e="url"></div></div>
+      <div class="f w"><button type="submit">ЗАПУСТИТЬ ОПЕРАЦИЮ</button></div>
+    </form>
+  </div>
+</section>
+
+<section class="step" id="s3">
+  <div class="h"><h2>ВЫПОЛНЕНИЕ ОПЕРАЦИИ</h2><span id="phaseTag"></span></div>
+  <div class="grid">
+    <div><small>ID ОПЕРАЦИИ</small><b id="oid"></b></div>
+    <div><small>СЕССИЯ</small><b id="sid"></b></div>
+    <div><small>ТЕКУЩАЯ ФАЗА</small><b id="ph">-</b></div>
+    <div><small>СТАТУС СЕССИИ</small><b id="st">ОТКРЫТИЕ</b></div>
+    <div><small>ЦЕЛЬ</small><b id="tg"></b></div>
+    <div><small>СЧЁТЧИК АКТИВНОСТИ</small><b id="act">0</b></div>
+    <div><small>ВИРТУАЛЬНЫЕ УЗЛЫ</small><b id="nodes">0</b></div>
+    <div><small>ПРОГРЕСС</small><b id="pct">0%</b></div>
+  </div>
+  <div class="meter" style="margin-top:0"><i id="bar"></i></div>
+  <div class="cols">
+    <div class="frame"><div id="log" aria-live="off"></div></div>
+    <div class="side"><div class="frame"><div class="cap">ГЛОБУС СЕТИ (СИМУЛЯЦИЯ)</div><canvas id="net"></canvas></div><div class="frame"><div class="cap">ПОТОК ПАМЯТИ (СИМУЛЯЦИЯ)</div><pre id="hex" aria-hidden="true"></pre></div><div class="frame"><div class="cap">ПЕРЕХВАТ ТРАФИКА (СИМУЛЯЦИЯ, ЗАРЕЗЕРВИРОВАННЫЕ IP)</div><div id="feed"></div></div><div class="frame"><div class="cap">ХРОНОЛОГИЯ</div><ul class="tl" id="tl"></ul></div></div>
+  </div>
+</section>
+
+<section class="step" id="s4">
+  <div class="gate">
+    <div class="lock" aria-hidden="true"></div>
+    <h2>ДОСТУП ОГРАНИЧЕН</h2>
+    <div class="sub" style="margin:10px 0 0">СЕССИЯ <span id="sid2"></span></div>
+    <form id="gate" novalidate>
+      <div class="f"><label for="key">ACCESS KEY</label><input id="key" type="password" autocomplete="off" spellcheck="false"></div>
+      <button type="submit">ПРОВЕРИТЬ ДОСТУП</button>
+    </form>
+    <div class="deny" id="deny" role="alert"></div>
+  </div>
+</section>
+
+<section class="step" id="s5">
+  <div class="h"><h2>ОТЧЁТ ОБ ОПЕРАЦИИ</h2><span id="rstat"></span></div>
+  <div class="frame"><div class="rep" id="rep"></div></div>
+  <div class="actions">
+    <button id="copy">СКОПИРОВАТЬ ОТЧЁТ</button>
+    <button id="open" class="q">ОТКРЫТЬ ЦЕЛЕВОЙ САЙТ</button>
+    <button id="restart" class="q">ПЕРЕЗАПУСТИТЬ ОПЕРАЦИЮ</button>
+  </div>
+  <div class="sim">ТОЛЬКО СИМУЛЯЦИЯ. Ни одна внешняя система не затрагивалась. Все данные выше сгенерированы локально.</div>
+</section>
+
+<script>
+/* ===== Konfigurasi: ubah access key di sini atau lewat console: BLACKSITE.setKey("kunci-baru") ===== */
+let ACCESS_KEY = "Тайна остаётся тайной";
+window.BLACKSITE = { muted:false, setKey(k){ ACCESS_KEY = String(k); return "key updated"; } };
+
+const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const rnd = (a,b) => Math.floor(Math.random()*(b-a+1))+a;
+const hex = n => Array.from({length:n},()=>rnd(0,15).toString(16)).join("").toUpperCase();
+const ts = () => new Date().toTimeString().slice(0,8)+"."+String(rnd(0,999)).padStart(3,"0");
+let state = {}, runId = 0;
+
+setInterval(()=>{ $("clock").textContent = new Date().toISOString().replace("T"," ").slice(0,19)+" UTC" },1000);
+
+function go(n){
+  const cur = document.querySelector(".step.on");
+  const next = $("s"+n);
+  const swap = () => {
+    if(cur){ cur.classList.remove("on","show") }
+    next.classList.add("on");
+    requestAnimationFrame(()=>requestAnimationFrame(()=>next.classList.add("show")));
+    $("stepName").textContent = "ШАГ 0"+n+" / 05";
+    window.scrollTo(0,0);
+  };
+  if(cur){ cur.classList.remove("show"); setTimeout(swap,450) } else swap();
+}
+
+/* STEP 1 */
+async function boot(){
+  const id = ++runId;
+  const el = $("boot"); el.textContent = ""; $("bootBar").style.width = "0";
+  $("enter").disabled = true;
+  const lines = [
+    ["ядро     : монтирование защищённого тома","ok"],["энтропия : инициализация пула 4096 бит","ok"],
+    ["сеть     : внешние интерфейсы отключены (только локально)","w"],["крипто   : загрузка набора шифров","ok"],
+    ["профиль  : создание временного профиля оператора","ok"],["оболочка : терминал готов","ok"]];
+  for(let i=0;i<lines.length;i++){
+    if(id!==runId) return;
+    const d = document.createElement("div"); d.className = lines[i][1];
+    el.appendChild(d);
+    const txt = "["+ts()+"] "+lines[i][0];
+    for(const c of txt){ d.textContent += c; await sleep(9) }
+    $("bootBar").style.width = Math.round((i+1)/lines.length*100)+"%";
+    el.scrollTop = el.scrollHeight; await sleep(160);
+  }
+  $("enter").disabled = false; $("enter").focus();
+}
+$("enter").onclick = () => go(2);
+
+/* STEP 2 */
+$("cfg").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = { plat:$("plat").value.trim(), user:$("user").value.trim(), ref:$("ref").value.trim(), url:$("url").value.trim(), prof:$("prof").value };
+  const err = { plat:"", user:"", ref:"", url:"" };
+  if(v.plat.length<2) err.plat = "Введите цель (минимум 2 символа).";
+  if(!/^[\w.\-]{3,32}$/.test(v.user)) err.user = "3-32 символа: буквы, цифры, . _ -";
+  if(v.ref.length<3) err.ref = "Введите референс (минимум 3 символа).";
+  try{ const u = new URL(v.url); if(!/^https?:$/.test(u.protocol)) throw 0 }catch(_){ err.url = "Полный URL, начиная с http:// или https://" }
+  document.querySelectorAll("[data-e]").forEach(n => n.textContent = err[n.dataset.e]);
+  if(Object.values(err).some(Boolean)) return;
+  state = Object.assign(v, { oid:"OP-"+hex(8), sid:hex(4)+"-"+hex(4)+"-"+hex(4) });
+  run();
+});
+
+/* STEP 3 */
+const PHASES = [
+  "Рукопожатие сессии","Определение цели","Перечисление поверхности","Выделение узлов",
+  "Согласование канала","Подготовка модулей","Проверка целостности","Сборка отчёта"];
+function logLines(p){
+  const T = state.plat, U = state.user;
+  return [
+    [["открываю защищённый канал для "+U,""],["обмен ключами сессии ("+hex(12)+")","g"],["рукопожатие принято","r"]],
+    [["определяю метку: "+T,""],["профиль: "+state.prof,"g"],["таблица маршрутов построена, "+rnd(6,14)+" хопов (симуляция)","g"]],
+    [["сканирую "+rnd(120,260)+" виртуальных точек","g"],["отпечаток "+hex(16),"g"],["карта поверхности записана","r"]],
+    [["запуск виртуальных узлов","g"],["пул узлов онлайн: "+rnd(24,96),""],["нагрузка распределена по "+rnd(3,7)+" ретрансляторам","g"]],
+    [["согласование шифра AES-256-GCM","g"],["туннель поднят, задержка "+rnd(18,90)+" мс","g"],["канал заблокирован","r"]],
+    [["подготовка "+rnd(3,9)+" синтетических модулей","g"],["контрольная сумма "+hex(24),"g"],["подготовка завершена",""]],
+    [["проверка "+rnd(200,900)+" блоков","g"],["целостность: норма",""],["аномалий: 0","g"]],
+    [["сборка отчёта по "+state.ref,""],["запечатываю сессию "+state.sid,"r"],["операция закрыта","r"]]];
+}
+async function typeLine(txt,cls){
+  const log = $("log"), d = document.createElement("div");
+  d.innerHTML = '<span class="t"></span> <span class="'+cls+'"></span>';
+  d.children[0].textContent = "["+ts()+"]"; log.appendChild(d);
+  const s = d.children[1];
+  for(const c of txt){ s.textContent += c; await sleep(7) }
+  log.scrollTop = log.scrollHeight;
+}
+async function run(){
+  go(3); const id = ++runId;
+  await sleep(550);
+  $("oid").textContent = state.oid; $("sid").textContent = state.sid; $("tg").textContent = state.plat;
+  $("log").textContent = ""; $("bar").style.width = "0"; $("st").textContent = "АКТИВНА"; viz.start();
+  const tl = $("tl"); tl.textContent = "";
+  PHASES.forEach(p => { const li = document.createElement("li"); li.textContent = p; tl.appendChild(li) });
+  let act = 0, nodes = 0;
+  const all = logLines();
+  for(let i=0;i<PHASES.length;i++){
+    if(id!==runId) return;
+    const li = tl.children[i]; li.className = "c";
+    const lf = $("log").parentNode; lf.classList.remove("flash"); void lf.offsetWidth; lf.classList.add("flash"); beep(300+i*40,.05);
+    $("ph").textContent = PHASES[i]; $("phaseTag").textContent = "фаза "+(i+1)+" из "+PHASES.length;
+    for(const [t,c] of all[i]){
+      await typeLine(t,c);
+      act += rnd(18,64); nodes = Math.min(nodes + rnd(0,14), 96);
+      $("act").textContent = act; $("nodes").textContent = nodes; await sleep(rnd(150,330));
+    }
+    li.className = "d";
+    const p = Math.round((i+1)/PHASES.length*100);
+    $("bar").style.width = p+"%"; $("pct").textContent = p+"%"; viz.level = p/100;
+  }
+  state.act = act; state.nodes = nodes;
+  $("st").textContent = "ЗАКРЫТА"; $("ph").textContent = "Завершено"; viz.stop();
+  await sleep(1000);
+  $("sid2").textContent = state.sid; $("key").value = ""; $("deny").textContent = "";
+  go(4); setTimeout(()=>$("key").focus(),700);
+}
+
+/* VISUALS */
+const viz = (()=>{
+  const cv = $("net"), cx = cv.getContext("2d"); let raf = 0, hx = 0, pts = [], pulse = null, lvl = 0;
+  const size = () => { const r = cv.getBoundingClientRect(), d = window.devicePixelRatio||1; cv.width = r.width*d; cv.height = r.height*d };
+  var NODES = [], ARCS = [[0,5],[1,9],[2,12],[3,15],[4,7],[6,16],[8,13],[10,17],[11,14],[0,10]];
+  for(var q=0;q<18;q++) NODES.push([(Math.random()-.5)*2.1,Math.random()*6.283]);
+  function tick(){
+    const W = cv.width, H = cv.height, t = performance.now()/1000, R0 = Math.min(W,H)*.43, X0 = W/2, Y0 = H/2, rot = t*.32, tilt = .5, cr = Math.cos(rot), sr = Math.sin(rot), ct = Math.cos(tilt), st = Math.sin(tilt);
+    cx.clearRect(0,0,W,H); cx.lineWidth = Math.max(1,W/420);
+    function P(x,y,z,r){ const x1 = x*cr+z*sr, z1 = -x*sr+z*cr, y2 = y*ct-z1*st, z2 = y*st+z1*ct; return [X0+x1*r*R0, Y0-y2*r*R0, z2] }
+    function V(la,lo){ return [Math.cos(la)*Math.sin(lo), Math.sin(la), Math.cos(la)*Math.cos(lo)] }
+    function line(pts){ for(let k=1;k<pts.length;k++){ const a = pts[k-1], b = pts[k]; cx.strokeStyle = (a[2]+b[2]>0) ? "rgba(112,121,133,.55)" : "rgba(112,121,133,.12)"; cx.beginPath(); cx.moveTo(a[0],a[1]); cx.lineTo(b[0],b[1]); cx.stroke() } }
+    for(let la=-60;la<=60;la+=30){ const p = []; for(let lo=0;lo<=6.35;lo+=.18){ const v = V(la*Math.PI/180,lo); p.push(P(v[0],v[1],v[2],1)) } line(p) }
+    for(let lo=0;lo<6.28;lo+=Math.PI/6){ const p = []; for(let la=-1.57;la<=1.58;la+=.16){ const v = V(la,lo); p.push(P(v[0],v[1],v[2],1)) } line(p) }
+    cx.strokeStyle = "rgba(165,31,43,.7)"; cx.beginPath(); cx.arc(X0,Y0,R0,0,6.2832); cx.stroke();
+    const n = Math.max(4,Math.round(NODES.length*Math.max(lvl,.2)));
+    ARCS.forEach(function(ar,k){ if(ar[0]>=n||ar[1]>=n) return; const a = V(NODES[ar[0]][0],NODES[ar[0]][1]), b = V(NODES[ar[1]][0],NODES[ar[1]][1]);
+      const d = Math.max(-1,Math.min(1,a[0]*b[0]+a[1]*b[1]+a[2]*b[2])), om = Math.acos(d) || .01, so = Math.sin(om), pts = [];
+      for(let u=0;u<=1.001;u+=.04){ const w1 = Math.sin((1-u)*om)/so, w2 = Math.sin(u*om)/so, r = 1+.28*Math.sin(Math.PI*u); pts.push(P(w1*a[0]+w2*b[0],w1*a[1]+w2*b[1],w1*a[2]+w2*b[2],r)) }
+      for(let m=1;m<pts.length;m++){ const p0 = pts[m-1], p1 = pts[m]; cx.strokeStyle = (p0[2]+p1[2]>0) ? "rgba(165,31,43,.75)" : "rgba(165,31,43,.15)"; cx.beginPath(); cx.moveTo(p0[0],p0[1]); cx.lineTo(p1[0],p1[1]); cx.stroke() }
+      const u2 = (t*.35+k*.27)%1, w1 = Math.sin((1-u2)*om)/so, w2 = Math.sin(u2*om)/so, pp = P(w1*a[0]+w2*b[0],w1*a[1]+w2*b[1],w1*a[2]+w2*b[2],1+.28*Math.sin(Math.PI*u2));
+      if(pp[2]>-.1){ cx.fillStyle = "#D8DDE5"; cx.fillRect(pp[0]-2.5,pp[1]-2.5,5,5) } });
+    for(let k=0;k<n;k++){ const v = V(NODES[k][0],NODES[k][1]), p = P(v[0],v[1],v[2],1); if(p[2]<0) continue; const pl = (t*.8+k)%2; cx.fillStyle = "#A51F2B"; cx.fillRect(p[0]-3,p[1]-3,6,6); if(pl<1){ cx.strokeStyle = "rgba(165,31,43,"+(1-pl)+")"; cx.beginPath(); cx.arc(p[0],p[1],3+pl*R0*.07,0,6.2832); cx.stroke() } }
+    raf = requestAnimationFrame(tick);
+  }
+  function feedTick(){
+    const f = $("feed"), d = document.createElement("div"), ip = ["203.0.113.","198.51.100.","192.0.2."];
+    d.textContent = ip[rnd(0,2)]+rnd(2,250)+" > "+ip[rnd(0,2)]+rnd(2,250)+"  "+["TLS","SSH","DNS","QUIC"][rnd(0,3)]+"  "+rnd(40,1400)+"B";
+    if(Math.random()<.2) d.style.color = "var(--red)";
+    f.appendChild(d); while(f.children.length>7) f.removeChild(f.firstChild);
+  }
+  let fc = 0;
+  function hexTick(){
+    const el = $("hex"); let addr = (0x4000A000 + Math.floor(Math.random()*0xFFFF)*16).toString(16).toUpperCase().padStart(8,"0");
+    const bytes = Array.from({length:6},()=>rnd(0,255)), asc = bytes.map(b => b>32&&b<127 ? String.fromCharCode(b) : ".").join("");
+    const line = document.createElement("span"); line.innerHTML = "<b>"+addr+"</b>  "+bytes.map(b=>b.toString(16).toUpperCase().padStart(2,"0")).join(" ")+"  "; line.append(document.createTextNode(asc.replace(/</g,".")+"\n"));
+    el.appendChild(line); while(el.childNodes.length>9) el.removeChild(el.firstChild);
+  }
+  return {
+    set level(v){ lvl = v },
+    start(){ size(); lvl = 0; pts = Array.from({length:26},()=>({x:Math.random(),y:Math.random(),vx:(Math.random()-.5)*.0014,vy:(Math.random()-.5)*.0014})); cancelAnimationFrame(raf); clearInterval(hx); $("hex").textContent = ""; $("feed").textContent = ""; tick(); hx = setInterval(()=>{ hexTick(); if(++fc%7===0) feedTick() },100) },
+    stop(){ cancelAnimationFrame(raf); clearInterval(hx) }
+  };
+})();
+
+let ac, fails = 0;
+function beep(f,t){ if(window.BLACKSITE.muted) return; try{ ac = ac || new (window.AudioContext||window.webkitAudioContext)(); const o = ac.createOscillator(), g = ac.createGain(); o.type = "square"; o.frequency.value = f; g.gain.value = .025; o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime+t) }catch(_){} }
+async function lockout(btn){
+  document.body.classList.add("hot"); const d = $("deny");
+  for(let s=10;s>0;s--){ d.textContent = "ВТОРЖЕНИЕ ЗАФИКСИРОВАНО. БЛОКИРОВКА "+s+" с"; beep(s%2?160:120,.2); await sleep(1000) }
+  d.textContent = ""; document.body.classList.remove("hot"); btn.disabled = false; $("key").value = ""; $("key").focus();
+}
+/* STEP 4 */
+$("gate").addEventListener("submit", async e => {
+  e.preventDefault();
+  const btn = e.submitter; btn.disabled = true;
+  const d = $("deny"); d.textContent = "ПРОВЕРКА...";
+  await sleep(900);
+  if($("key").value === ACCESS_KEY){ d.textContent = "ДОСТУП РАЗРЕШЁН"; beep(880,.15); await sleep(600); btn.disabled = false; report(); }
+  else{ d.textContent = "ДОСТУП ЗАПРЕЩЁН"; beep(140,.3); if(++fails>=3){ fails = 0; lockout(btn); return } const g = document.querySelector(".gate"); g.classList.remove("shake"); void g.offsetWidth; g.classList.add("shake"); btn.disabled = false; $("key").select(); }
+});
+
+/* STEP 5 */
+function reportText(){
+  const s = state;
+  return [
+    "BLACKSITE // ОТЧЁТ ОБ ОПЕРАЦИИ (СИМУЛЯЦИЯ)",
+    "Статус операции    : ЗАВЕРШЕНА",
+    "Целевая платформа  : "+s.plat,
+    "Имя оператора      : "+s.user,
+    "Профиль операции   : "+s.prof,
+    "Референс операции  : "+s.ref,
+    "ID операции        : "+s.oid,
+    "ID сессии          : "+s.sid,
+    "Целевой URL        : "+s.url,
+    "Результат симуляции: "+PHASES.length+" фаз завершено, "+s.nodes+" виртуальных узлов, "+s.act+" событий, печать "+s.seal,
+    "Примечание         : создано локально. Внешние системы не затрагивались."
+  ].join("\n");
+}
+function report(){
+  state.seal = hex(16);
+  const rep = $("rep"); rep.textContent = "";
+  reportText().split("\n").forEach((line,i)=>{
+    const d = document.createElement("div"), j = line.indexOf(":");
+    if(i===0 || j<0){ d.textContent = line; d.style.color = "var(--red)"; d.style.marginBottom = "10px" }
+    else{ const k = document.createElement("span"); k.className = "k"; k.textContent = line.slice(0,j+1)+" "; d.append(k, document.createTextNode(line.slice(j+1).trim())) }
+    rep.appendChild(d);
+  });
+  $("rstat").textContent = "статус: завершено";
+  const sp = document.createElement("div"); sp.className = "stamp"; sp.textContent = "ЗАВЕРШЕНО"; rep.appendChild(sp);
+  let bars = "", bx = 0; while(bx<340){ const bw = rnd(1,4); if(Math.random()<.6) bars += '<rect x="'+bx+'" y="0" width="'+bw+'" height="46" fill="#D8DDE5"/>'; bx += bw+rnd(1,3) }
+  const bc = document.createElementNS("http://www.w3.org/2000/svg","svg"); bc.setAttribute("viewBox","0 0 340 46"); bc.setAttribute("class","bc"); bc.setAttribute("aria-hidden","true"); bc.innerHTML = bars; rep.appendChild(bc);
+  go(5);
+}
+$("copy").onclick = async e => {
+  const b = e.currentTarget, t = reportText();
+  try{ await navigator.clipboard.writeText(t) }
+  catch(_){ const a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select(); try{document.execCommand("copy")}catch(__){} a.remove() }
+  b.textContent = "ОТЧЁТ СКОПИРОВАН"; setTimeout(()=>b.textContent = "СКОПИРОВАТЬ ОТЧЁТ",1600);
+};
+$("open").onclick = () => window.open(state.url,"_blank","noopener,noreferrer");
+$("restart").onclick = () => { state = {}; $("cfg").reset(); document.querySelectorAll("[data-e]").forEach(n=>n.textContent=""); boot(); go(1); };
+
+setInterval(function(){ if(Math.random()<.6){ const l = document.querySelector(".logo"), b = $("stepName"); l.classList.add("gx"); b.classList.add("gx"); setTimeout(function(){ l.classList.remove("gx"); b.classList.remove("gx") },380) } },4200);
+go(1); boot();
+</script>
+</body>
+</html>
