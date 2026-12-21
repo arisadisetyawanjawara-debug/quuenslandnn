@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Landing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#030B14;--s:#071522;--s2:#0B1E31;--ln:rgba(255,255,255,.08);--tx:#EAF0F7;--mu:#8FA1B5;--g:#19C37D;--g2:#7CE3B3;--lh:60px;--ease:cubic-bezier(.2,.7,.2,1);--hf:Manrope,"Inter Tight",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--tx);font:400 16.5px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+main,footer,.hd{position:relative;z-index:1}
+a{color:inherit;text-decoration:none}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--g2);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--hf);font-weight:700;letter-spacing:-.03em;line-height:1.08}
+h1{font-size:clamp(36px,5.4vw,70px);font-weight:600;letter-spacing:-.04em;line-height:1.05}h2{font-size:clamp(30px,3.8vw,48px);font-weight:600;letter-spacing:-.035em}h3{font-size:22px;font-weight:600;letter-spacing:-.02em}
+.g{color:var(--g2)}
+.w{max-width:1200px;margin:0 auto;padding:0 24px}
+.hd{position:fixed;top:0;left:0;right:0;z-index:20;border-bottom:1px solid transparent;transition:background .3s,border-color .3s}
+.hd.sc{background:rgba(3,11,20,.94);border-color:var(--ln)}
+.hd .w{display:flex;align-items:center;min-height:calc(var(--lh) + 32px)}
+.brand img{height:var(--lh);width:auto;max-width:70vw;display:block;object-fit:contain}
+.brand span{font:700 24px var(--hf);letter-spacing:-.02em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 44px;background:var(--g);color:#031a10;font:600 13.5px Inter,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;border-radius:6px;transition:background .3s,transform .1s}
+.btn:hover{background:var(--g2)}.btn:active{transform:translateY(1px)}
+.lnk{display:inline-flex;align-items:center;min-height:48px;padding:0 6px;color:var(--mu);font-weight:500;border-bottom:1px solid transparent;transition:color .2s}
+.lnk:hover{color:var(--tx)}
+.hero{padding:calc(var(--lh) + 32px + clamp(48px,8vw,110px)) 0 clamp(80px,11vw,150px);background:radial-gradient(60% 42% at 50% -8%,rgba(130,175,225,.12),transparent 72%)}
+.hero .w{display:grid;gap:56px;align-items:center;text-align:center}
+.hero .sub{color:var(--mu);font-size:clamp(16px,1.8vw,19px);max-width:480px;margin:26px auto 40px}
+.acts{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:center}
+@media(min-width:960px){.hero .w{grid-template-columns:7fr 5fr;text-align:left}.hero .sub{margin-left:0}.acts{justify-content:flex-start}.hv{margin-right:-7%}}
+.fr{position:relative;display:flex;align-items:center;justify-content:center;min-height:240px;border:1px solid var(--ln);background:rgba(255,255,255,.02);border-radius:14px}
+.fr img{display:block;width:100%;height:auto}
+.fr .ph{position:absolute;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#5b6f85;text-align:center;padding:0 12px}
+.fr.ok{border:0;background:none;min-height:0}.fr.ok .ph{display:none}
+.hv{position:relative;min-height:360px}
+.hv .fl{width:100%}
+.hv.ok .fl{animation:fl 6s ease-in-out infinite}
+.hv.ok:after{content:"";position:absolute;left:20%;right:20%;bottom:-14px;height:24px;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);filter:blur(7px);z-index:-1}
+@keyframes fl{50%{transform:translateY(-10px)}}
+.sec{padding:clamp(72px,10vw,140px) 0}
+.sec+.sec{border-top:1px solid var(--ln)}
+.sh{max-width:640px;margin-bottom:clamp(40px,6vw,72px)}
+.sh p{color:var(--mu);margin-top:18px;font-size:18px}
+.eb{display:flex;align-items:center;gap:14px;font:600 11.5px Inter,system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--g2);margin-bottom:22px}.eb:before{content:"";width:28px;height:1px;background:var(--g2);opacity:.7}
+.fg{display:grid;gap:28px}
+@media(min-width:900px){.fg{grid-template-columns:repeat(12,1fr);gap:28px}.fg .card:first-child{grid-column:span 7;grid-row:span 2}.fg .card:not(:first-child){grid-column:span 5}}
+.card{position:relative;display:flex;flex-direction:column;background:var(--s);border:1px solid var(--ln);border-radius:16px;padding:36px 36px 0;margin-bottom:28px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05);transition:border-color .4s}
+.card:hover{border-color:rgba(255,255,255,.2)}
+.card .no{font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.22em;color:var(--g2);margin-bottom:22px}
+.card p{color:var(--mu);margin-top:10px;max-width:420px}
+.media{margin:30px -14px -28px 0;flex:1;display:flex;align-items:flex-end}
+.media .fr{width:100%;min-height:200px;background:var(--bg)}
+.media .fr.ok{background:none}
+.card:first-child .media .fr{min-height:340px}
+.bl #heroImg,.bl .media img{mix-blend-mode:screen}
+.bl #heroImg,.bl .media img{-webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(to bottom,transparent,#000 7%,#000 93%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(to bottom,transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
+.media img{transition:transform .5s var(--ease)}.card:hover .media img{transform:translateX(6px)}
+.steps{display:grid;gap:40px}
+@media(min-width:800px){.steps{grid-template-columns:repeat(3,1fr);gap:56px}}
+.st{position:relative;padding-top:30px;border-top:1px solid var(--ln)}
+.st:before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;background:var(--g)}
+.st b{font:600 12px Inter,system-ui,sans-serif;letter-spacing:.22em;color:var(--mu)}
+.st h3{margin:12px 0 8px}.st p{color:var(--mu);max-width:300px}
+table{width:100%;max-width:760px;border-collapse:collapse}
+th{font:600 12px Inter,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--mu);text-align:left;padding:0 16px 16px;border-bottom:1px solid var(--ln)}
+td{padding:26px 16px;border-bottom:1px solid var(--ln);font-size:17px;font-variant-numeric:tabular-nums;transition:background .3s}
+td:first-child{font:600 19px var(--hf);letter-spacing:-.02em}
+th:last-child,td:last-child{text-align:right;color:var(--mu)}
+tbody tr:hover td{background:rgba(255,255,255,.03)}
+.cl .w{display:grid;gap:40px;align-items:end}
+@media(min-width:900px){.cl .w{grid-template-columns:1fr auto}}
+.cl h2{font-size:clamp(34px,5vw,64px);max-width:780px}
+footer{border-top:1px solid var(--ln);padding:48px 0 56px;color:var(--mu);font-size:13.5px}
+footer .w{display:grid;gap:22px}
+footer img{height:36px;width:auto;max-width:60vw;object-fit:contain;display:block}
+footer .fb{font:700 18px var(--hf);color:var(--tx)}
+footer p{max-width:720px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hv.ok .fl{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hd" id="hd"><div class="w"><a class="brand" href="#" aria-label="Beranda"><img id="logo" alt="" hidden><span id="brandTxt"></span></a></div></header>
+<main>
+ <section class="hero"><div class="w">
+  <div><h1 class="rv" id="h1"></h1><p class="sub rv" id="sub"></p><div class="acts rv"><a class="btn" id="cta1" rel="noopener noreferrer"></a><a class="lnk" href="#fitur" id="sec1"></a></div></div>
+  <div class="hv fr rv" id="heroFr"><span class="ph" id="heroPh"></span><div class="fl"><img id="heroImg" alt="" hidden></div></div>
+ </div></section>
+ <section class="sec" id="fitur"><div class="w"><div class="sh rv"><div class="eb" id="ebF"></div><h2 id="h2f"></h2><p id="pf"></p></div><div class="fg" id="fg"></div></div></section>
+ <section class="sec"><div class="w"><div class="sh rv"><div class="eb" id="ebS"></div><h2 id="h2s"></h2></div><div class="steps" id="steps"></div></div></section>
+ <section class="sec"><div class="w"><div class="sh rv"><div class="eb" id="ebT"></div><h2 id="h2t"></h2><p id="pt"></p></div><div class="rv" style="overflow-x:auto"><table id="tb"></table></div></div></section>
+ <section class="sec cl"><div class="w"><h2 class="rv" id="h2c"></h2><div class="rv"><a class="btn" id="cta2" rel="noopener noreferrer"></a></div></div></section>
+</main>
+<footer><div class="w"><div><img id="flogo" alt="" hidden><span class="fb" id="fbT"></span></div><p id="risk"></p><p id="copy"></p></div></footer>
+<script>
+/* ===== KONFIGURASI: semua teks, link, dan gambar diatur di sini ===== */
+const CONFIG = {
+  brandName: "NAMA ANDA",
+  logo: "../logo.png",                          // logomu, kiri atas. Tidak ada file = tampil nama teks
+  logoHeight: 60,                            // tinggi logo (px), disarankan 56-64
+  demoLink: "https://link-demo-kamu.com",    // ISI LINK WEBSITEMU: tombol Mulai Demo langsung menuju link ini (tanpa pertanyaan)
+  headline: "25 Tahun Dipercaya *Ratusan Ribu Trader Indonesia*",   // teks di antara *...* berwarna hijau
+  subtitle: "Coba platform kami lewat demo. Tampilan jelas, alat lengkap, tanpa kerumitan.",
+  ctaText: "Mulai trading",
+  secondaryText: "Lihat fitur",
+  blendImages: true,                         // true = latar gelap pada gambar dilebur ke halaman (berguna kalau gambar belum benar-benar transparan). Kalau gambar sudah transparan sungguhan, boleh false
+  heroImage: "../poster.png",                     // gambar HP / demo utama, PNG transparan
+  featuresEyebrow: "Fitur", featuresTitle: "Alat yang Anda butuhkan, dalam satu tempat",
+  featuresIntro: "",
+  features: [                                // image: gambar demomu (disarankan 1200 x 900 px)
+    { title: "Sinyal Trading", text: "Kumpulan peluang dari berbagai sumber analisis, tersaji ringkas.", image: "../poster2.png" },
+    { title: "Analisis Sentimen", text: "Arah pasar yang mudah dibaca dalam satu tampilan.", image: "../poster4.png" },
+    { title: "Berita Pasar", text: "Kabar terkini untuk menemani setiap keputusan.", image: "../poster3.png" }
+  ],
+  stepsEyebrow: "Cara mulai", stepsTitle: "Tiga langkah sederhana",
+  steps: [
+    ["Pilih produk", "Tentukan instrumen yang ingin Anda pelajari."],
+    ["Kenali tampilan", "Jelajahi fitur dan alat yang tersedia."],
+    ["Mulai demo", "Buka demo dan rasakan langsung pengalamannya."]
+  ],
+  spreadEyebrow: "Biaya", spreadTitle: "Daftar produk dan target spread", spreadIntro: "",
+  spreadCols: ["Produk", "Target spread"],
+  spreadRows: [["Produk A", "Mulai dari 0.3"], ["Produk B", "Mulai dari 0.9"], ["Produk C", "Mulai dari 1.1"]],   // contoh, ganti dengan data aslimu
+  closing: "17 Tahun Dipercaya Ratusan Ribu Trader Indonesia",
+  ctaText2: "mulai trading",
+  risk: "Trading memiliki risiko dan dapat menyebabkan kerugian. Pastikan Anda memahami risikonya sebelum memulai."
+};
+
+/* ===== RENDER ===== */
+const C = CONFIG, $ = id => document.getElementById(id);
+const el = (t, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+function rich(n, s) { n.replaceChildren(); s.split("*").forEach((p, i) => { if (p) n.appendChild(i % 2 ? el("span", "g", p) : document.createTextNode(p)); }); }
+function slot(fr, img, ph, src, label) { ph.textContent = "Letakkan gambar: " + label; if (!src) return; img.onload = () => { img.hidden = false; fr.classList.add("ok"); }; img.onerror = () => { img.hidden = true; }; img.src = src; }
+function logo(img, txt) { if (!C.logo) return; img.alt = C.brandName; img.onload = () => { img.hidden = false; txt.hidden = true; }; img.onerror = () => { img.hidden = true; }; img.src = C.logo; }
+if (C.blendImages) document.documentElement.classList.add("bl");
+document.title = C.brandName; document.documentElement.style.setProperty("--lh", C.logoHeight + "px");
+$("brandTxt").textContent = C.brandName; $("fbT").textContent = C.brandName; logo($("logo"), $("brandTxt")); logo($("flogo"), $("fbT"));
+rich($("h1"), C.headline); $("sub").textContent = C.subtitle; $("sec1").textContent = C.secondaryText;
+[["cta1", C.ctaText], ["cta2", C.ctaText2]].forEach(([id, t]) => { const a = $(id); a.href = C.demoLink; a.removeAttribute("target"); a.textContent = t; });
+slot($("heroFr"), $("heroImg"), $("heroPh"), C.heroImage, C.heroImage || "hero.png");
+$("ebF").textContent = C.featuresEyebrow; $("h2f").textContent = C.featuresTitle; $("pf").textContent = C.featuresIntro; $("pf").hidden = !C.featuresIntro;
+C.features.forEach((f, i) => {
+  const d = el("article", "card rv"), fr = el("div", "fr"), ph = el("span", "ph"), im = el("img"), m = el("div", "media");
+  im.alt = f.title; im.loading = "lazy"; fr.append(ph, im); m.appendChild(fr); slot(fr, im, ph, f.image, f.image || "card.png");
+  d.append(el("div", "no", "0" + (i + 1)), el("h3", "", f.title), el("p", "", f.text), m); $("fg").appendChild(d);
+});
+$("ebS").textContent = C.stepsEyebrow; $("h2s").textContent = C.stepsTitle;
+C.steps.forEach((s, i) => { const d = el("div", "st rv"); d.append(el("b", "", "0" + (i + 1)), el("h3", "", s[0]), el("p", "", s[1])); $("steps").appendChild(d); });
+$("ebT").textContent = C.spreadEyebrow; $("h2t").textContent = C.spreadTitle; $("pt").textContent = C.spreadIntro; $("pt").hidden = !C.spreadIntro;
+const tb = $("tb"), th = el("thead"), hr = el("tr"); C.spreadCols.forEach(t => hr.appendChild(el("th", "", t))); th.appendChild(hr); tb.appendChild(th);
+const tbd = el("tbody"); C.spreadRows.forEach(r => { const tr = el("tr"); r.forEach(t => tr.appendChild(el("td", "", t))); tbd.appendChild(tr); }); tb.appendChild(tbd);
+$("h2c").textContent = C.closing; $("risk").textContent = C.risk; $("copy").textContent = "\u00A9 " + new Date().getFullYear() + " " + C.brandName;
+/* header: garis tipis setelah scroll */
+const hd = $("hd"), onScroll = () => hd.classList.toggle("sc", window.scrollY > 8); onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
+/* reveal bertahap 80ms */
+document.querySelectorAll(".rv").forEach(n => { const sib = Array.from(n.parentNode.children).filter(x => x.classList.contains("rv")); n.style.transitionDelay = (Math.max(0, sib.indexOf(n)) % 5) * 80 + "ms"; });
+const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 }) : null;
+document.querySelectorAll(".rv").forEach(n => io ? io.observe(n) : n.classList.add("in"));
+</script>
+</body>
+</html>
