@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OANDA Trading</title>
+<style>
+:root{--bg:#090c12;--p:#10141c;--p2:#151a25;--ln:#1f2633;--tx:#e8ebf1;--mu:#7b8696;--up:#22c07a;--dn:#ea4a52;--ac:#3b82f6;--ui:"Segoe UI",Inter,Roboto,system-ui,sans-serif;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tx);font:13px/1.4 var(--ui);font-variant-numeric:tabular-nums;min-height:100vh}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.up{color:var(--up)}.dn{color:var(--dn)}.mu{color:var(--mu)}
+.top{display:flex;gap:8px;padding:8px 14px;background:#06080c;border-bottom:1px solid var(--ln)}
+.demo{background:#c8232c;border:1px solid #e5484d;color:#fff;font-weight:700;letter-spacing:.06em;padding:7px 22px;border-radius:2px;cursor:pointer;transition:background .15s,transform .05s}
+.demo:hover{background:#e0303a}.demo:active{transform:translateY(1px);background:#a41c24}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:10px 14px;border-bottom:1px solid var(--ln);background:var(--p)}
+.logo{display:flex;align-items:center;gap:10px}
+.logo svg{width:26px;height:26px}
+.lt{display:flex;align-items:center;gap:10px}
+.logo img{display:block;width:auto;object-fit:contain}
+[hidden]{display:none!important}
+.logo b{font-size:16px;letter-spacing:.14em}.logo span{display:block;font-size:10px;color:var(--mu);letter-spacing:.2em}
+.hs{display:flex;align-items:center;gap:16px;margin-left:auto;flex-wrap:wrap}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--up);margin-right:6px}
+.dot.off{background:var(--dn)}
+.clock{font:600 15px var(--mono)}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:8px;padding:8px}
+.col{display:flex;flex-direction:column;gap:8px;min-width:0}
+.pn{contain:layout style;background:var(--p);border:1px solid var(--ln);border-radius:3px;min-width:0}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--ln);font-weight:600;color:#c9d0db}
+#ov{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln)}
+#ov>div{background:var(--p);padding:8px 12px;min-height:50px;overflow:hidden}
+#ov small{display:block;color:var(--mu);font-size:11px}#ov strong{font-size:14px;font-weight:600}
+#ov .big strong{font-size:22px;white-space:nowrap}
+#ov strong{display:block;white-space:nowrap}
+html{scrollbar-gutter:stable;overflow-anchor:none}
+.tb{display:flex;flex-wrap:wrap;gap:4px;padding:6px 8px;border-bottom:1px solid var(--ln);align-items:center}
+.tb button,.chip{background:var(--p2);border:1px solid var(--ln);padding:3px 9px;border-radius:2px;cursor:pointer;color:var(--mu);transition:color .15s,border-color .15s}
+.tb button:hover{color:var(--tx);border-color:#344055}.tb button.on{color:#fff;border-color:var(--ac);background:#14213a}
+.tb .sp{flex:1}
+#cvw{height:430px;position:relative}
+#cv{width:100%;height:100%;display:block;touch-action:pan-y;cursor:crosshair}
+.trade{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ts{padding:14px;border:1px solid var(--ln);border-radius:3px}
+.ts.b{background:linear-gradient(#0f1f19,#10161b);border-top:3px solid var(--up)}
+.ts.s{background:linear-gradient(#24131a,#16141b);border-top:3px solid var(--dn)}
+.ts h2{font-size:26px;letter-spacing:.1em}.ts.b h2{color:var(--up)}.ts.s h2{color:var(--dn)}
+.ts .pr{font:600 20px var(--mono);margin:2px 0 10px}
+.row{display:flex;justify-content:space-between;gap:8px;padding:3px 0;color:var(--mu)}.row b{color:var(--tx);font-weight:500}
+.inp{display:flex;gap:4px;margin:6px 0 8px}
+.inp input{flex:1;min-width:0;background:#0a0d13;border:1px solid #2a3344;border-radius:2px;padding:9px 10px;font:600 15px var(--mono);text-align:right}
+.inp button{background:var(--p2);border:1px solid #2a3344;padding:0 10px;border-radius:2px;cursor:pointer;color:var(--mu)}
+.inp button:hover{color:var(--tx)}
+.go{width:100%;margin-top:10px;padding:12px;border:0;border-radius:2px;font-weight:700;letter-spacing:.08em;cursor:pointer;transition:filter .15s,transform .05s}
+.go:hover{filter:brightness(1.12)}.go:active{transform:translateY(1px)}.go:disabled{opacity:.4;cursor:not-allowed}
+.b .go{background:var(--up);color:#04130c}.s .go{background:var(--dn);color:#fff}
+.sc{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}
+th{color:var(--mu);font-weight:500;text-align:right;padding:6px 10px;border-bottom:1px solid var(--ln)}
+td{text-align:right;padding:5px 10px;border-bottom:1px solid #141a24}
+th:first-child,td:first-child{text-align:left}
+.lv{background-repeat:no-repeat;background-position:right}
+.mid{text-align:center;padding:8px;font:600 15px var(--mono);border-block:1px solid var(--ln)}
+.acc .row{padding:6px 12px;border-bottom:1px solid #141a24}
+.f{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.f input,.f select{background:#0a0d13;border:1px solid #2a3344;border-radius:2px;padding:4px 8px;color:var(--tx)}
+.f .chip{padding:4px 10px}.f .chip:hover{color:var(--tx)}
+#toasts{position:fixed;right:12px;bottom:12px;display:flex;flex-direction:column;gap:6px;z-index:30;max-width:calc(100vw - 24px)}
+.toast{background:#151b27;border:1px solid var(--ln);border-left:3px solid var(--up);padding:10px 14px;border-radius:2px;box-shadow:0 6px 20px #0009;animation:in .2s}
+.toast.err{border-left-color:var(--dn)}
+@keyframes in{from{opacity:0;transform:translateX(10px)}}
+#md{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:20;padding:12px}
+#md.on{display:flex}
+.box{background:var(--p);border:1px solid #344055;border-radius:3px;padding:18px;width:min(380px,100%)}
+.box h3{margin-bottom:10px}.box .acts{display:flex;gap:8px;margin-top:14px}.box .acts button{flex:1;padding:10px;border-radius:2px;border:1px solid #2a3344;background:var(--p2);cursor:pointer;font-weight:600}
+.box .acts .ok.b{background:var(--up);color:#04130c;border:0}.box .acts .ok.s{background:var(--dn);color:#fff;border:0}
+@media(max-width:1000px){
+ .wrap{display:flex;flex-direction:column}.col{display:contents}
+ #ov{order:0}.chp{order:1}.trade{order:2}.acc{order:3}.pf{order:4}.bk{order:5}.tr{order:6}.hist{order:7}
+}
+@media(max-width:640px){
+ .logo img{max-height:46px;max-width:100%!important}
+ .top{padding:6px 8px}.demo{flex:1;padding:10px}
+ header{padding:8px 10px}.hs{margin-left:0;gap:6px 14px;width:100%}
+ #cvw{height:340px}.trade{grid-template-columns:1fr}
+ .tb button{padding:7px 10px}.go{padding:15px}.inp input{padding:12px 10px;font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><button class="demo" data-demo="demo1">DEPOSIT</button><button class="demo" data-demo="demo2">WHITDRAW</button></div>
+<header>
+ <div class="logo"><img id="logoImg" alt="" hidden><div class="lt" id="lt"><svg viewBox="0 0 32 32"><path d="M16 2l3.5 10.5L30 16l-10.5 3.5L16 30l-3.5-10.5L2 16l10.5-3.5z" fill="#3b82f6"/></svg><div><b id="pn">NORTHSTAR</b><span>ELITE TRADING TERMINAL</span></div></div></div>
+ <div class="hs">
+  <span id="mst"></span><span><i class="dot" id="cdot"></i><span id="ctx">Sim feed online</span></span>
+  <span class="mu" id="dt"></span><span class="clock" id="ck"></span>
+  <span class="mu" id="ai"></span>
+ </div>
+</header>
+<div class="wrap">
+ <div class="col">
+  <section id="ov"></section>
+  <section class="pn chp">
+   <div class="tb" id="tb">
+    <button data-tf="1m">1m</button><button data-tf="5m">5m</button><button data-tf="15m">15m</button><button data-tf="30m">30m</button><button data-tf="1H">1H</button><button data-tf="4H">4H</button><button data-tf="1D">1D</button>
+    <span class="sp"></span>
+    <button data-type="candle">Candles</button><button data-type="line">Line</button>
+    <button data-act="in" aria-label="Zoom in">Zoom +</button><button data-act="out" aria-label="Zoom out">Zoom −</button><button data-act="reset">Reset</button><button data-act="cross">Crosshair</button>
+   </div>
+   <div id="cvw"><canvas id="cv"></canvas></div>
+  </section>
+  <section class="trade">
+   <div class="ts b">
+    <h2>BUY</h2><div class="pr" id="bPrice"></div>
+    <button class="go" id="bGo">CONFIRM BUY</button>
+   </div>
+   <div class="ts s">
+    <h2>SELL</h2><div class="pr" id="sPrice"></div>
+    <button class="go" id="sGo">CONFIRM SELL</button>
+   </div>
+  </section>
+  <section class="pn pf"><div class="ph">Portfolio</div><div class="sc"><table id="pf"></table></div></section>
+  <section class="pn hist">
+   <div class="ph">Transaction history <span class="f">
+    <select id="fType" aria-label="Filter jenis"><option value="ALL">Semua</option><option>BUY</option><option>SELL</option></select>
+    <input type="date" id="fDate" aria-label="Filter tanggal"><input id="fQ" placeholder="Cari Transaction ID" aria-label="Cari ID">
+    <span class="mu" id="fCnt"></span><button class="chip" id="csv">Export CSV</button></span></div>
+   <div class="sc" style="max-height:340px;overflow-y:auto"><table id="ht"></table></div>
+  </section>
+ </div>
+ <div class="col">
+  <section class="pn acc"><div class="ph">Account</div><div id="ac"></div></section>
+  <section class="pn bk"><div class="ph">Order book</div><div id="bk"></div></section>
+  <section class="pn tr"><div class="ph">Recent market trades</div><div class="sc" style="height:320px;overflow-y:auto"><table id="tr"></table></div></section>
+ </div>
+</div>
+<div id="md"><div class="box" role="dialog" aria-modal="true"><h3 id="mT"></h3><div id="mB"></div><div class="acts"><button id="mNo">Batal</button><button class="ok" id="mYes">Konfirmasi</button></div></div></div>
+<div id="toasts" aria-live="polite"></div>
+
+<script>
+/* ============ 1. CONFIGURATION (edit di sini, lalu buka ulang file HTML) ============ */
+const NORTHSTAR_CONFIG = {
+  platformName: "NORTHSTAR ELITE",
+  accountId: "Crypto",
+  accountName: "bitcoin",
+  currency: "IDR",
+  asset: { name: "Northstar Index", symbol: "NSTR" },
+  account: { initialBalance: 0, initialAsset: 0, totalDeposit: null /* null = sama dengan saldo awal */ },
+  market: {
+    status: "OPEN",          // "OPEN" atau "CLOSED" (CLOSED = harga berhenti, transaksi ditolak)
+    initialPrice: 500000, minimumPrice: 100000, maximumPrice: 20000000,
+    volatility: 0.0008,      // simpangan baku per tick (0.0008 = 0,08%). Dengan tick cepat, gerak per detik sekitar 0,2%
+    trend: 0,                // bias tren permanen: -1 (turun) sampai 1 (naik)
+    updateInterval: 150,     // ms rata-rata antar tick harga (makin kecil = makin cepat)
+    updateJitter: 0.6,       // 0 = interval teratur, 0.6 = interval acak +-60% agar terasa seperti pasar asli
+    timeScale: 10,           // KECEPATAN CANDLE: waktu grafik berjalan 10x lebih cepat (1m terbentuk tiap ~6 detik nyata). Naikkan = candle makin cepat
+    baseCandleSeconds: 5,    // candle dasar 5 detik waktu simulasi
+    historyCandles: 2880,    // candle dasar historis (2880 x 5 detik simulasi = 4 jam simulasi)
+    meanReversion: 0.00005,   // tarikan lembut ke harga awal agar harga tidak lari ke batas min/max
+    regimeMinTicks: 200, regimeMaxTicks: 900,  // durasi fase naik/turun/konsolidasi
+    momentumFactor: 0.45, spikeChance: 0,
+    baseVolume: 40           // volume dasar (unit) per transaksi pasar
+  },
+  trading: { buySpread: 0.001, sellSpread: 0.001, transactionFee: 0, maxOrderQty: 1000000 },
+  orderBook: { levels: 8, baseSize: 120 },
+  chart: { defaultTimeframe: "1m", defaultVisible: 60, maxCandles: 20000 },
+  storage: { key: "northstar_elite_v1", resetOnLoad: false },
+  logo: { url: "logo.png", height: 64, maxWidth: 360 }, // taruh file gambar di folder yang sama dengan HTML (atau isi URL penuh). Kosongkan url / file tidak ada = pakai logo teks bawaan
+  demoMessage: "silahkan melakukan deposit  untuk melakukan pembelian crypto",   // teks popup saat BUY / SELL ditekan
+  demoLinks: { demo6: "https://website-pertama.com", demo2: "https://website-kedua.com" }
+};
+const CFG = NORTHSTAR_CONFIG;
+
+/* ============ 12. UTILITIES ============ */
+const $ = id => document.getElementById(id);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const pad = n => String(n).padStart(2, "0");
+const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+const fmtN = n => Math.round(n).toLocaleString("id-ID");
+const fmtRp = n => (n < 0 ? "-" : "") + "Rp" + fmtN(Math.abs(n));
+const fmtTime = ts => { const d = new Date(ts); return pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds()); };
+const fmtDate = ts => { const d = new Date(ts); return pad(d.getDate()) + "/" + pad(d.getMonth() + 1) + "/" + d.getFullYear(); };
+const isoDate = ts => { const d = new Date(ts); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); };
+const sgn = n => (n > 0 ? "+" : "");
+function toast(msg, type) {
+  const el = document.createElement("div"); el.className = "toast" + (type === "err" ? " err" : ""); el.textContent = msg;
+  $("toasts").appendChild(el); setTimeout(() => el.remove(), 4200);
+}
+
+/* ============ 9. STORAGE ENGINE ============ */
+const Storage = (() => {
+  const A = CFG.account, key = CFG.storage.key;
+  const sig = [A.initialBalance, A.initialAsset, CFG.asset.symbol, CFG.market.initialPrice].join("|");
+  const isInt = v => Number.isSafeInteger(v) && v >= 0;
+  function fresh() {
+    const q = Math.max(0, Math.floor(A.initialAsset));
+    return { v: 1, sig, balance: Math.round(A.initialBalance), qty: q, costBasis: q * Math.round(CFG.market.initialPrice),
+      realized: 0, deposit: Math.round(A.totalDeposit == null ? A.initialBalance : A.totalDeposit), withdrawal: 0, seq: 0, history: [] };
+  }
+  function validTx(t) {
+    return t && typeof t.id === "string" && (t.type === "BUY" || t.type === "SELL") && [t.ts, t.price, t.qty, t.total].every(Number.isFinite);
+  }
+  function load() {
+    if (CFG.storage.resetOnLoad) { try { localStorage.removeItem(key); } catch (e) {} return fresh(); }
+    try {
+      const raw = localStorage.getItem(key); if (!raw) return fresh();
+      const s = JSON.parse(raw);
+      if (!s || s.v !== 1 || s.sig !== sig || !isInt(s.balance) || !isInt(s.qty) || !isInt(s.costBasis) || !isInt(s.seq) ||  
+          !Number.isFinite(s.realized) || !isInt(s.deposit) || !isInt(s.withdrawal) || !Array.isArray(s.history)) return fresh();
+      s.history = s.history.filter(validTx); return s;
+    } catch (e) { return fresh(); }
+  }
+  function save(s) { try { localStorage.setItem(key, JSON.stringify(s)); } catch (e) {} }
+  function reset() { try { localStorage.removeItem(key); } catch (e) {} location.reload(); }
+  return { load, save, reset };
+})();
+window.NORTHSTAR_RESET = Storage.reset; // jalankan di console: NORTHSTAR_RESET()
+
+/* ============ 2. APPLICATION STATE ============ */
+const S = Storage.load();
+
+/* ============ 3. MARKET ENGINE (price, candles, trend, volatility, volume) ============ */
+const Market = (() => {
+  const c = CFG.market, base = c.baseCandleSeconds, ts = c.timeScale || 1, t0 = Date.now() / 1000;
+  const simNow = () => t0 + (Date.now() / 1000 - t0) * ts; // waktu simulasi berjalan ts kali lebih cepat
+  let price = c.initialPrice, mom = 0, volMult = 1, regime = null, anchor = price, candles = [], version = 0, lastRet = 0, lastUpdate = Date.now();
+  const isOpen = () => String(c.status).toUpperCase() === "OPEN";
+  function newRegime() {
+    const r = Math.random();
+    regime = { type: r < .34 ? "up" : r < .68 ? "down" : "range", strength: .15 + Math.random() * .5,
+      left: Math.floor(c.regimeMinTicks + Math.random() * (c.regimeMaxTicks - c.regimeMinTicks)) };
+    anchor = price;
+  }
+  function step() {
+    if (!regime || --regime.left <= 0) newRegime();
+    volMult = clamp(.9 * volMult + .1 * (.4 + Math.random() * 1.8), .4, 2.2);
+    let vol = c.volatility * volMult; if (Math.random() < c.spikeChance) vol *= 3.5;
+    let drift = c.trend * c.volatility * .5 + (c.initialPrice - price) / price * c.meanReversion;
+    if (regime.type === "up") drift += regime.strength * c.volatility * .2;
+    else if (regime.type === "down") drift -= regime.strength * c.volatility * .2;
+    else drift += (anchor - price) / price * .02;
+    const ret = clamp(drift + mom * c.momentumFactor + gauss() * vol, -vol * 5, vol * 5);
+    mom = .7 * mom + .3 * ret;
+    let p = price * (1 + ret);
+    if (p < c.minimumPrice) { p = c.minimumPrice * (1 + Math.abs(ret)); mom = Math.abs(mom); }
+    if (p > c.maximumPrice) { p = c.maximumPrice * (1 - Math.abs(ret)); mom = -Math.abs(mom); }
+    price = clamp(p, c.minimumPrice, c.maximumPrice); lastRet = ret; return ret;
+  }
+  const tickVol = ret => Math.max(1, Math.round(c.baseVolume * .1 * (.3 + Math.random() * 1.4) * (1 + Math.abs(ret) / c.volatility * .4)));
+  function applyTick(cd, ret) {
+    const p = Math.round(price); cd.c = p; cd.h = Math.max(cd.h, p); cd.l = Math.min(cd.l, p); cd.v += tickVol(ret);
+  }
+  function init() {
+    const ticks = Math.max(1, Math.round(base * 1000 / ts / c.updateInterval));
+    const now = Math.floor(simNow() / base) * base, n = c.historyCandles; let p0 = Math.round(price);
+    for (let i = 0; i < n; i++) {
+      const cd = { t: now - (n - 1 - i) * base, o: p0, h: p0, l: p0, c: p0, v: 0 };
+      for (let k = 0; k < ticks; k++) applyTick(cd, step());
+      candles.push(cd); p0 = cd.c;
+    }
+    const f = c.initialPrice / price; // skala agar harga akhir = harga awal konfigurasi
+    candles.forEach(cd => { ["o", "h", "l", "c"].forEach(k => cd[k] = Math.round(clamp(cd[k] * f, c.minimumPrice, c.maximumPrice))); cd.h = Math.max(cd.h, cd.o, cd.c); cd.l = Math.min(cd.l, cd.o, cd.c); });
+    price = c.initialPrice; anchor = price; version++;
+  }
+  function tick() {
+    if (!isOpen()) return 0;
+    const ret = step(), nowB = Math.floor(simNow() / base) * base; let cd = candles[candles.length - 1];
+    if (nowB > cd.t) { const o = cd.c; cd = { t: nowB, o, h: o, l: o, c: o, v: 0 }; candles.push(cd); if (candles.length > CFG.chart.maxCandles) candles.shift(); }
+    applyTick(cd, ret); lastUpdate = Date.now(); version++; return ret;
+  }
+  function aggregate(tf) {
+    if (tf === base) return candles;
+    const out = []; let cur = null;
+    for (const k of candles) {
+      const b = Math.floor(k.t / tf) * tf;
+      if (!cur || cur.t !== b) { cur = { t: b, o: k.o, h: k.h, l: k.l, c: k.c, v: k.v }; out.push(cur); }
+      else { cur.h = Math.max(cur.h, k.h); cur.l = Math.min(cur.l, k.l); cur.c = k.c; cur.v += k.v; }
+    }
+    return out;
+  }
+  function stats() {
+    const w = candles.slice(-Math.round(86400 / base)); let h = -Infinity, l = Infinity, v = 0;
+    w.forEach(k => { h = Math.max(h, k.h); l = Math.min(l, k.l); v += k.v; });
+    const o = w[0].o, p = Math.round(price);
+    return { open: o, high: Math.max(h, p), low: Math.min(l, p), vol: v, change: p - o, pct: (p - o) / o * 100 };
+  }
+  return { init, tick, aggregate, stats, isOpen, price: () => Math.round(price), version: () => version, lastUpdate: () => lastUpdate, lastRet: () => lastRet, base, candles: () => candles };
+})();
+
+/* ============ 7. ORDER BOOK ENGINE + MARKET TRADE GENERATOR ============ */
+const Book = (() => {
+  let asks = [], bids = [], trades = [];
+  function generate() {
+    const mid = Market.price(), T = CFG.trading, B = CFG.orderBook, step = Math.max(1, Math.round(mid * .0004));
+    const a0 = Math.round(mid * (1 + T.buySpread)), b0 = Math.round(mid * (1 - T.sellSpread));
+    asks = []; bids = [];
+    for (let i = 0; i < B.levels; i++) {
+      const jit = i ? Math.round(Math.random() * step * .4) : 0;
+      const pa = a0 + i * step + jit, pb = Math.max(1, b0 - i * step - jit);
+      const qa = Math.max(1, Math.round(B.baseSize * (.3 + Math.random() * 1.7) * (1 + i * .12)));
+      const qb = Math.max(1, Math.round(B.baseSize * (.3 + Math.random() * 1.7) * (1 + i * .12)));
+      asks.push({ p: pa, q: qa, t: pa * qa }); bids.push({ p: pb, q: qb, t: pb * qb });
+    }
+  }
+  function addTrades(ret) {
+    const n = 1 + Math.floor(Math.random() * 3);
+    for (let i = 0; i < n; i++) {
+      const buy = Math.random() < .5 + Math.sign(ret) * .15, p = Math.max(1, Math.round(Market.price() * (1 + (Math.random() - .5) * .0006)));
+      const q = Math.max(1, Math.round(CFG.market.baseVolume * (.1 + Math.random() * Math.random() * 3)));
+      trades.unshift({ t: Date.now(), p, q, side: buy ? "BUY" : "SELL", tot: p * q });
+    }
+    trades.length = Math.min(trades.length, 30);
+  }
+  return { generate, addTrades, asks: () => asks, bids: () => bids, trades: () => trades };
+})();
+
+/* ============ 6. PORTFOLIO ENGINE ============ */
+const Portfolio = {
+  summary() {
+    const mid = Market.price(), q = S.qty, value = q * mid, unreal = value - S.costBasis;
+    return { q, avg: q ? Math.round(S.costBasis / q) : 0, mid, value, unreal, pct: S.costBasis ? unreal / S.costBasis * 100 : 0, equity: S.balance + value };
+  }
+};
+
+/* ============ 5. TRADING ENGINE (semua nilai uang = integer Rupiah) ============ */
+const Trading = (() => {
+  const T = CFG.trading;
+  const buyPrice = () => Math.round(Market.price() * (1 + T.buySpread));
+  const sellPrice = () => Math.round(Market.price() * (1 - T.sellSpread));
+  const fee = g => Math.round(g * T.transactionFee);
+  function parseQty(v) {
+    const s = String(v).replace(/\./g, "").trim(); if (!/^\d+$/.test(s)) return NaN;
+    const n = Number(s); return n >= 1 && n <= T.maxOrderQty ? n : NaN;
+  }
+  function quote(side, qty) {
+    if (!Number.isInteger(qty) || qty < 1) return { ok: false, msg: "Jumlah tidak valid. Masukkan bilangan bulat minimal 1." };
+    if (!Market.isOpen()) return { ok: false, msg: "Pasar sedang tutup. Transaksi ditolak." };
+    const price = side === "BUY" ? buyPrice() : sellPrice(), gross = price * qty, f = fee(gross);
+    if (side === "BUY") {
+      const total = gross + f;
+      if (total > S.balance) return { ok: false, msg: "Saldo tidak cukup. Dibutuhkan " + fmtRp(total) + ", tersedia " + fmtRp(S.balance) + "." };
+      return { ok: true, price, gross, fee: f, total, after: S.balance - total };
+    }
+    if (S.qty === 0) return { ok: false, msg: "Anda belum memiliki aset untuk dijual." };
+    if (qty > S.qty) return { ok: false, msg: "Aset tidak cukup. Tersedia " + fmtN(S.qty) + " unit." };
+    const total = gross - f; return { ok: true, price, gross, fee: f, total, after: S.balance + total };
+  }
+  function execute(side, qty) {
+    const q = quote(side, qty); if (!q.ok) return q; // harga dibaca ulang saat eksekusi
+    let realized = 0;
+    if (side === "BUY") { S.balance -= q.total; S.qty += qty; S.costBasis += q.total; }
+    else {
+      const removed = qty === S.qty ? S.costBasis : Math.round(S.costBasis * qty / S.qty);
+      S.balance += q.total; S.qty -= qty; S.costBasis -= removed; realized = q.total - removed; S.realized += realized;
+    }
+    S.seq++;
+    const tx = { id: "TX" + String(S.seq).padStart(6, "0"), ts: Date.now(), type: side, price: q.price, qty, gross: q.gross, fee: q.fee, total: q.total, status: "FILLED" };
+    S.history.unshift(tx); if (S.history.length > 5000) S.history.length = 5000;
+    Storage.save(S); return { ok: true, tx, realized };
+  }
+  return { buyPrice, sellPrice, quote, execute, parseQty };
+})();
+
+/* ============ 4. CHART ENGINE (canvas) ============ */
+const Chart = (() => {
+  const cv = $("cv"), ctx = cv.getContext("2d");
+  const TF = { "1m": 60, "5m": 300, "15m": 900, "30m": 1800, "1H": 3600, "4H": 14400, "1D": 86400 };
+  const V = { tf: TF[CFG.chart.defaultTimeframe] ? CFG.chart.defaultTimeframe : "5m", type: "candle", vis: CFG.chart.defaultVisible, off: 0, cross: true, mx: null, my: null };
+  let cache = { k: "", d: [] }, W = 0, H = 0, raf = 0, drag = null;
+  const col = { up: "#22c07a", dn: "#ea4a52", grid: "#1a212d", tx: "#7b8696" };
+  const data = () => { const k = V.tf + "|" + Market.version(); if (cache.k !== k) cache = { k, d: Market.aggregate(TF[V.tf]) }; return cache.d; };
+  const fmtT = (t, tf) => { const d = new Date(t * 1000), hm = pad(d.getHours()) + ":" + pad(d.getMinutes()), dm = pad(d.getDate()) + "/" + pad(d.getMonth() + 1);
+    return tf >= 86400 ? dm : tf >= 3600 ? dm + " " + hm : hm; };
+  function invalidate() { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); }
+  function resize() { const r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1; W = r.width; H = r.height; cv.width = Math.round(W * d); cv.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0); invalidate(); }
+  function geo() { const mr = 90, mb = 24, mt = 8, pw = W - mr, ph = H - mb - mt; return { mr, mb, mt, pw, ph, volH: ph * .14, bw: pw / Math.max(10, Math.round(V.vis)) }; }
+  function draw() {
+    if (!W) return;
+    const all = data(), g = geo(), n = all.length, tfs = TF[V.tf];
+    V.off = clamp(V.off, 0, Math.max(0, n - 10));
+    const end = n - Math.round(V.off), start = Math.max(0, end - Math.round(V.vis)), sl = all.slice(start, end);
+    ctx.clearRect(0, 0, W, H); ctx.font = "11px " + "Consolas,monospace"; ctx.textBaseline = "middle";
+    if (!sl.length) return;
+    let lo = Infinity, hi = -Infinity, vmax = 1;
+    sl.forEach(k => { lo = Math.min(lo, k.l); hi = Math.max(hi, k.h); vmax = Math.max(vmax, k.v); });
+    const pad8 = (hi - lo || hi * .01) * .08; lo -= pad8; hi += pad8;
+    const priceH = g.ph - g.volH, Y = p => g.mt + (hi - p) / (hi - lo) * priceH, X = i => g.pw - (end - 1 - i + 3.5) * g.bw;
+    ctx.strokeStyle = col.grid; ctx.fillStyle = col.tx; ctx.lineWidth = 1; ctx.textAlign = "left";
+    for (let k = 0; k <= 5; k++) { const p = lo + (hi - lo) * k / 5, y = Math.round(Y(p)) + .5; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(g.pw, y); ctx.stroke(); ctx.fillText(fmtRp(p), g.pw + 6, y); }
+    const every = Math.max(1, Math.ceil(Math.round(V.vis) / 6)); ctx.textAlign = "center";
+    for (let i = start; i < end; i++) if ((end - 1 - i) % every === 0) { const x = Math.round(X(i)) + .5; ctx.beginPath(); ctx.moveTo(x, g.mt); ctx.lineTo(x, g.mt + g.ph); ctx.stroke(); ctx.fillText(fmtT(all[i].t, tfs), x, H - 11); }
+    ctx.strokeStyle = "#2a3344"; ctx.beginPath(); ctx.moveTo(g.pw + .5, 0); ctx.lineTo(g.pw + .5, g.mt + g.ph); ctx.moveTo(0, g.mt + g.ph + .5); ctx.lineTo(g.pw, g.mt + g.ph + .5); ctx.stroke();
+    const bodyW = Math.max(1, g.bw * .7);
+    sl.forEach((k, j) => { const i = start + j, x = X(i), up = k.c >= k.o; ctx.fillStyle = up ? "rgba(34,192,122,.28)" : "rgba(234,74,82,.28)";
+      const vh = k.v / vmax * g.volH; ctx.fillRect(x - bodyW / 2, g.mt + g.ph - vh, bodyW, vh); });
+    if (V.type === "line") {
+      ctx.beginPath(); sl.forEach((k, j) => { const x = X(start + j), y = Y(k.c); j ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+      ctx.strokeStyle = "#3b82f6"; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.lineTo(X(end - 1), g.mt + priceH); ctx.lineTo(X(start), g.mt + priceH); ctx.closePath(); ctx.fillStyle = "rgba(59,130,246,.08)"; ctx.fill();
+    } else sl.forEach((k, j) => {
+      const x = X(start + j), up = k.c >= k.o, c = up ? col.up : col.dn; ctx.strokeStyle = ctx.fillStyle = c; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(Math.round(x) + .5, Y(k.h)); ctx.lineTo(Math.round(x) + .5, Y(k.l)); ctx.stroke();
+      const yo = Y(k.o), yc = Y(k.c); ctx.fillRect(x - bodyW / 2, Math.min(yo, yc), bodyW, Math.max(1, Math.abs(yo - yc)));
+    });
+    const last = all[all.length - 1], cp = Market.price(), up = cp >= last.o, cy = clamp(Y(cp), g.mt + 8, g.mt + priceH);
+    ctx.setLineDash([4, 3]); ctx.strokeStyle = up ? col.up : col.dn; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, Math.round(cy) + .5); ctx.lineTo(g.pw, Math.round(cy) + .5); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = up ? col.up : col.dn; ctx.fillRect(g.pw, cy - 9, g.mr, 18); ctx.fillStyle = "#04100a"; ctx.textAlign = "left"; ctx.fillText(fmtRp(cp), g.pw + 6, cy);
+    if (V.cross && V.mx != null && V.mx < g.pw && V.my > g.mt && V.my < g.mt + priceH) {
+      const idx = end - 1 - Math.round((g.pw - V.mx) / g.bw - 3.5);
+      ctx.setLineDash([3, 3]); ctx.strokeStyle = "#566176"; ctx.beginPath(); ctx.moveTo(V.mx, g.mt); ctx.lineTo(V.mx, g.mt + g.ph); ctx.moveTo(0, V.my); ctx.lineTo(g.pw, V.my); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = "#2a3344"; ctx.fillRect(g.pw, V.my - 9, g.mr, 18); ctx.fillStyle = "#e8ebf1"; ctx.textAlign = "left"; ctx.fillText(fmtRp(hi - (V.my - g.mt) / priceH * (hi - lo)), g.pw + 6, V.my);
+      if (idx >= start && idx < end) {
+        const k = all[idx], t = fmtDate(k.t * 1000) + " " + pad(new Date(k.t * 1000).getHours()) + ":" + pad(new Date(k.t * 1000).getMinutes());
+        ctx.fillStyle = "#2a3344"; ctx.fillRect(clamp(V.mx - 50, 0, g.pw - 100), H - 22, 100, 18); ctx.fillStyle = "#e8ebf1"; ctx.textAlign = "center"; ctx.fillText(t, clamp(V.mx, 50, g.pw - 50), H - 12);
+        const L = ["Waktu " + t, "O " + fmtRp(k.o) + "  H " + fmtRp(k.h), "L " + fmtRp(k.l) + "  C " + fmtRp(k.c), "Vol " + fmtN(k.v)];
+        ctx.fillStyle = "rgba(16,20,28,.92)"; ctx.fillRect(8, g.mt + 4, 210, 62); ctx.strokeStyle = "#2a3344"; ctx.strokeRect(8.5, g.mt + 4.5, 210, 62);
+        ctx.fillStyle = k.c >= k.o ? col.up : col.dn; ctx.textAlign = "left"; L.forEach((s, i) => ctx.fillText(s, 16, g.mt + 16 + i * 14));
+      }
+    }
+  }
+  function setBtns() {
+    document.querySelectorAll("#tb [data-tf]").forEach(b => b.classList.toggle("on", b.dataset.tf === V.tf));
+    document.querySelectorAll("#tb [data-type]").forEach(b => b.classList.toggle("on", b.dataset.type === V.type));
+    document.querySelector('#tb [data-act="cross"]').classList.toggle("on", V.cross);
+  }
+  function bind() {
+    $("tb").addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.tf) { V.tf = b.dataset.tf; V.off = 0; }
+      else if (b.dataset.type) V.type = b.dataset.type;
+      else if (b.dataset.act === "in") V.vis = clamp(V.vis * .8, 20, 300);
+      else if (b.dataset.act === "out") V.vis = clamp(V.vis * 1.25, 20, 300);
+      else if (b.dataset.act === "reset") { V.vis = CFG.chart.defaultVisible; V.off = 0; V.tf = CFG.chart.defaultTimeframe; V.type = "candle"; }
+      else if (b.dataset.act === "cross") V.cross = !V.cross;
+      setBtns(); invalidate();
+    });
+    cv.addEventListener("pointerdown", e => { drag = { x: e.clientX, off: V.off }; cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener("pointermove", e => {
+      const r = cv.getBoundingClientRect(); V.mx = e.clientX - r.left; V.my = e.clientY - r.top;
+      if (drag) V.off = drag.off + (e.clientX - drag.x) / geo().bw; invalidate();
+    });
+    const endDrag = () => { drag = null; };
+    cv.addEventListener("pointerup", endDrag); cv.addEventListener("pointercancel", endDrag);
+    cv.addEventListener("pointerleave", () => { if (!drag) { V.mx = null; invalidate(); } });
+    cv.addEventListener("wheel", e => { e.preventDefault(); V.vis = clamp(V.vis * (e.deltaY < 0 ? .88 : 1.14), 20, 300); invalidate(); }, { passive: false });
+    new ResizeObserver(resize).observe(cv); setBtns(); resize();
+  }
+  return { bind, invalidate };
+})();
+
+/* ============ 8. TRANSACTION HISTORY ============ */
+const History = (() => {
+  const filtered = () => {
+    const t = $("fType").value, d = $("fDate").value, q = $("fQ").value.trim().toUpperCase();
+    return S.history.filter(x => (t === "ALL" || x.type === t) && (!d || isoDate(x.ts) === d) && (!q || x.id.includes(q)));
+  };
+  function render() {
+    const list = filtered(), rows = list.slice(0, 100).map(x => `<tr><td>${x.id}</td><td>${fmtDate(x.ts)}</td><td>${fmtTime(x.ts)}</td><td class="${x.type === "BUY" ? "up" : "dn"}">${x.type}</td><td>${fmtRp(x.price)}</td><td>${fmtN(x.qty)}</td><td>${fmtRp(x.total)}</td><td>${x.status}</td></tr>`).join("");
+    $("ht").innerHTML = `<thead><tr><th>Transaction ID</th><th>Date</th><th>Time</th><th>Type</th><th>Execution Price</th><th>Quantity</th><th>Total Value</th><th>Status</th></tr></thead><tbody>${rows || '<tr><td colspan="8" class="mu" style="text-align:center;padding:18px">Belum ada transaksi</td></tr>'}</tbody>`;
+    $("fCnt").textContent = fmtN(list.length) + " dari " + fmtN(S.history.length) + " transaksi" + (list.length > 100 ? " (100 terbaru)" : "");
+  }
+  function exportCsv() {
+    const esc = v => '"' + String(v).replace(/"/g, '""') + '"';
+    const lines = [["Transaction ID", "Date", "Time", "Type", "Execution Price (IDR)", "Quantity", "Fee (IDR)", "Total Value (IDR)", "Status"].map(esc).join(",")];
+    filtered().forEach(x => lines.push([x.id, isoDate(x.ts), fmtTime(x.ts), x.type, x.price, x.qty, x.fee || 0, x.total, x.status].map(esc).join(",")));
+    const url = URL.createObjectURL(new Blob(["\ufeff" + lines.join("\n")], { type: "text/csv;charset=utf-8" }));
+    const a = document.createElement("a"); a.href = url; a.download = "northstar_transactions_" + isoDate(Date.now()) + ".csv"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  return { render, exportCsv };
+})();
+
+/* ============ 10. UI RENDERER ============ */
+const UI = (() => {
+  let prev = Market.price();
+  let ovBuilt = false; const OV = [];
+  function buildOv() {
+    const names = ["cur", "Opening price", "Highest price", "Lowest price", "Price change", "Change %", "Volume (sesi)", "Market status", "Last update"];
+    $("ov").innerHTML = names.map((n, i) => `<div${i ? "" : ' class="big"'}><small>${i ? n : CFG.asset.symbol + "  " + CFG.asset.name}</small><strong id="ov${i}"></strong></div>`).join("");
+    names.forEach((_, i) => OV[i] = $("ov" + i)); ovBuilt = true;
+  }
+  function setO(i, t, c) { const e = OV[i]; if (e.textContent !== t) e.textContent = t; const cl = c || ""; if (e.className !== cl) e.className = cl; }
+  function overview() {
+    if (!ovBuilt) buildOv();
+    const s = Market.stats(), p = Market.price(), up = s.change >= 0, dir = p > prev ? "▲" : p < prev ? "▼" : "", o = Market.isOpen(), cc = up ? "up" : "dn";
+    setO(0, fmtRp(p) + (dir ? " " + dir : ""), cc); setO(1, fmtRp(s.open)); setO(2, fmtRp(s.high), "up"); setO(3, fmtRp(s.low), "dn");
+    setO(4, sgn(s.change) + fmtRp(s.change), cc); setO(5, sgn(s.pct) + s.pct.toFixed(2) + "%", cc); setO(6, fmtN(s.vol) + " unit");
+    setO(7, o ? "OPEN" : "CLOSED", o ? "up" : "dn"); setO(8, fmtTime(Market.lastUpdate()));
+    if (p !== prev) prev = p;
+  }
+  function header() {
+    const o = Market.isOpen(); $("mst").innerHTML = `<i class="dot ${o ? "" : "off"}"></i><b class="${o ? "up" : "dn"}">MARKET ${o ? "OPEN" : "CLOSED"}</b>`;
+    const now = Date.now(); $("ck").textContent = fmtTime(now); $("dt").textContent = new Date(now).toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  }
+  function account() {
+    const p = Portfolio.summary(), r = (l, v, c) => `<div class="row">${l}<b class="${c || ""}">${v}</b></div>`;
+    $("ac").innerHTML = r("Available balance", fmtRp(S.balance)) + r("Total equity", fmtRp(p.equity)) + r("Total asset value", fmtRp(p.value)) +
+      r("Unrealized profit/loss", sgn(p.unreal) + fmtRp(p.unreal), p.unreal >= 0 ? "up" : "dn") + r("Realized profit/loss", sgn(S.realized) + fmtRp(S.realized), S.realized >= 0 ? "up" : "dn") +
+      r("Total deposit", fmtRp(S.deposit)) + r("Total withdrawal", fmtRp(S.withdrawal)) + r("Total transaction", fmtN(S.history.length));
+    $("ai").textContent = CFG.accountName + "  " + CFG.accountId + "  Equity " + fmtRp(p.equity);
+  }
+  function portfolio() {
+    const p = Portfolio.summary(), c = p.unreal >= 0 ? "up" : "dn";
+    $("pf").innerHTML = `<thead><tr><th>Asset</th><th>Quantity</th><th>Avg buy price</th><th>Market price</th><th>Value</th><th>Profit/Loss</th><th>P/L %</th></tr></thead><tbody>` +
+      (p.q ? `<tr><td>${CFG.asset.symbol} ${CFG.asset.name}</td><td>${fmtN(p.q)}</td><td>${fmtRp(p.avg)}</td><td>${fmtRp(p.mid)}</td><td>${fmtRp(p.value)}</td><td class="${c}">${sgn(p.unreal)}${fmtRp(p.unreal)}</td><td class="${c}">${sgn(p.pct)}${p.pct.toFixed(2)}%</td></tr>`
+        : `<tr><td colspan="7" class="mu" style="text-align:center;padding:18px">belum ada transaksi.</td></tr>`) + "</tbody>";
+  }
+  function book() {
+    const A = Book.asks(), B = Book.bids(), mx = Math.max(...A.map(x => x.t), ...B.map(x => x.t), 1);
+    const rows = (l, c, rgb) => l.map(x => `<tr><td class="lv ${c}" style="background-image:linear-gradient(${rgb},${rgb});background-size:${(x.t / mx * 100).toFixed(0)}% 100%">${fmtRp(x.p)}</td><td>${fmtN(x.q)}</td><td>${fmtRp(x.t)}</td></tr>`).join("");
+    const head = "<thead><tr><th>Price</th><th>Amount</th><th>Whitdraw</th></tr></thead>";
+    $("bk").innerHTML = `<div class="sc"><table>${head}<tbody>${rows(A.slice().reverse(), "dn", "rgba(234,74,82,.14)")}</tbody></table>
+      <div class="mid ${Market.lastRet() >= 0 ? "up" : "dn"}">${fmtRp(Market.price())}<span class="mu" style="font:12px var(--ui)">  Spread ${fmtRp(A[0].p - B[0].p)}</span></div>
+      <table><tbody>${rows(B, "up", "rgba(34,192,122,.14)")}</tbody></table></div>`;
+  }
+  function trades() {
+    $("tr").innerHTML = "<thead><tr><th>Time</th><th>Price</th><th>Amount</th><th>Side</th><th>Withdraw</th></tr></thead><tbody>" +
+      Book.trades().map(t => `<tr><td>${fmtTime(t.t)}</td><td class="${t.side === "BUY" ? "up" : "dn"}">${fmtRp(t.p)}</td><td>${fmtN(t.q)}</td><td class="${t.side === "BUY" ? "up" : "dn"}">${t.side}</td><td>${fmtRp(t.tot)}</td></tr>`).join("") + "</tbody>";
+  }
+  function forms() {
+    $("bPrice").textContent = fmtRp(Trading.buyPrice());
+    $("sPrice").textContent = fmtRp(Trading.sellPrice());
+  }
+  function all() { header(); overview(); account(); portfolio(); book(); trades(); forms(); }
+  return { all, header, overview, account, portfolio, book, trades, forms };
+})();
+
+/* ============ 11. EVENT HANDLERS ============ */
+const Events = (() => {
+  const closeModal = () => $("md").classList.remove("on");
+  function demoPopup(side) {
+    $("mT").textContent = "Saldo Kosong";
+    const p = document.createElement("p"); p.textContent = CFG.demoMessage; $("mB").replaceChildren(p);
+    $("mNo").style.display = "none";
+    const y = $("mYes"); y.className = "ok " + (side === "BUY" ? "b" : "s"); y.textContent = "OK"; y.disabled = false;
+    $("md").classList.add("on"); y.focus();
+  }
+  function bind() {
+    document.querySelectorAll("[data-demo]").forEach(b => b.addEventListener("click", () => window.open(CFG.demoLinks[b.dataset.demo], "_blank", "noopener,noreferrer")));
+    $("bGo").addEventListener("click", () => demoPopup("BUY")); $("sGo").addEventListener("click", () => demoPopup("SELL"));
+    $("mYes").addEventListener("click", closeModal);
+    $("md").addEventListener("click", e => { if (e.target.id === "md") closeModal(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+    ["fType", "fDate"].forEach(id => $(id).addEventListener("change", History.render)); $("fQ").addEventListener("input", History.render);
+    $("csv").addEventListener("click", History.exportCsv);
+  }
+  return { bind };
+})();
+
+/* ============ BOOT: timers dengan pembersihan ============ */
+const Engine = (() => {
+  let tickT = 0, clockT = 0;
+  let n = 0, lastHeavy = 0;
+  const nextDelay = () => Math.max(30, CFG.market.updateInterval * (1 + (Math.random() * 2 - 1) * CFG.market.updateJitter));
+  function loop() {
+    const ret = Market.tick(); n++;
+    if (Market.isOpen() && n % 2 === 0) Book.addTrades(ret);
+    UI.overview(); UI.forms(); Chart.invalidate();
+    const t = performance.now();
+    if (t - lastHeavy > 600) { lastHeavy = t; Book.generate(); UI.account(); UI.portfolio(); UI.book(); UI.trades(); }
+    tickT = setTimeout(loop, nextDelay());
+  }
+  function start() { stop(); tickT = setTimeout(loop, nextDelay()); clockT = setInterval(UI.header, 1000); }
+  function stop() { clearTimeout(tickT); clearInterval(clockT); tickT = clockT = 0; }
+  return { start, stop };
+})();
+
+document.title = CFG.platformName + " Trading Terminal"; $("pn").textContent = CFG.platformName.split(" ")[0];
+Market.init(); Book.generate(); Book.addTrades(0); Book.addTrades(0);
+(function initLogo() {
+  const L = CFG.logo || {}, img = $("logoImg"); if (!L.url) return;
+  img.style.height = (L.height || 64) + "px"; img.style.maxWidth = (L.maxWidth || 360) + "px"; img.alt = CFG.platformName;
+  img.onload = () => { img.hidden = false; $("lt").hidden = true; };
+  img.onerror = () => { img.hidden = true; $("lt").hidden = false; };
+  img.src = L.url;
+})();
+Events.bind(); Chart.bind(); UI.all(); History.render(); Engine.start();
+document.addEventListener("visibilitychange", () => document.hidden ? Engine.stop() : Engine.start());
+window.addEventListener("pagehide", Engine.stop);
+</script>
+</body>
+</html>
