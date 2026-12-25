@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Withdraw</title>
+<style>
+:root{--bg:#0b0e13;--surface:#11161e;--surface2:#0d1219;--border:#252d39;--text:#edf0f5;--muted:#8792a2;--blue:#477fe0;--blue-hover:#396fcf}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;min-height:100vh}
+a{color:inherit;text-decoration:none}
+.page{width:min(100% - 36px,680px);margin:0 auto;padding:34px 0 70px}
+.back{display:inline-flex;align-items:center;gap:10px;color:#aeb7c4;font-size:13px;margin-bottom:48px;transition:color .2s}
+.back:hover{color:#fff}
+.back span{font-size:18px;line-height:12px}
+.heading{margin-bottom:30px}
+.eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#738198;margin-bottom:13px}
+h1{font-size:32px;line-height:1.15;letter-spacing:-1px;font-weight:620;margin:0 0 10px}
+.intro{font-size:14px;line-height:1.7;color:var(--muted);margin:0;max-width:520px}
+.section{padding:25px 0;border-top:1px solid var(--border)}
+.section-title{font-size:14px;font-weight:620;margin:0 0 20px;letter-spacing:.1px}
+.field{margin-bottom:20px}
+.field:last-child{margin-bottom:0}
+label.field-label{display:block;font-size:12px;color:#b9c2cf;margin-bottom:9px}
+.amount-box{height:62px;display:flex;align-items:center;gap:14px;padding:0 17px;background:var(--surface2);border:1px solid #354052;border-radius:8px;transition:border-color .18s}
+.amount-box:focus-within{border-color:var(--blue)}
+.currency{font-size:17px;color:#9ba7b7;font-weight:600}
+input,select{font:inherit;color:var(--text);outline:0}
+#amount{width:100%;border:0;background:transparent;font-size:23px;font-weight:600;letter-spacing:.2px;min-width:0}
+#amount::placeholder{color:#566171}
+.helper{font-size:11px;color:#778394;margin-top:8px}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.quick button{background:transparent;border:1px solid var(--border);border-radius:6px;color:#aeb8c7;font-size:11px;padding:8px 11px;cursor:pointer}
+.quick button:hover{border-color:#637da6;color:#fff}
+.method-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.method{display:flex;align-items:center;gap:10px;min-height:54px;border:1px solid var(--border);border-radius:7px;padding:0 13px;background:var(--surface2);cursor:pointer}
+.method:has(input:checked){border-color:#527fc5;background:#111c2d}
+.method input{accent-color:var(--blue);margin:0}
+.method span{font-size:13px;color:#dce2eb}
+select,.text-input{width:100%;height:48px;border:1px solid #303a49;border-radius:7px;background:var(--surface2);padding:0 13px;font-size:13px}
+select:focus,.text-input:focus{border-color:var(--blue)}
+select option{background:#11161e}
+.text-input::placeholder{color:#667284}
+.action{padding-top:24px;border-top:1px solid var(--border);margin-top:3px}
+.submit{width:100%;height:51px;background:var(--blue);border:0;border-radius:7px;color:#fff;font-size:13px;font-weight:650;letter-spacing:.15px;cursor:pointer;transition:background .2s}
+.submit:hover{background:var(--blue-hover)}
+.submit:active{transform:translateY(1px)}
+.footnote{margin:17px 0 0;text-align:center;font-size:11px;color:#667181;line-height:1.6}
+/* Modal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
+.modal-backdrop.open{display:flex}
+.modal{width:min(100%,390px);background:#131922;border:1px solid #303a49;border-radius:10px;padding:27px 25px 23px;box-shadow:0 24px 80px #0009;animation:appear .18s ease-out}
+@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.modal-mark{width:34px;height:34px;border:1px solid #39485e;border-radius:50%;display:grid;place-items:center;color:#9eb7dc;font-size:16px;margin-bottom:19px}
+.modal h2{font-size:18px;letter-spacing:-.3px;margin:0 0 9px;font-weight:650}
+.modal p{font-size:13px;line-height:1.7;color:#a4afbf;margin:0 0 22px}
+.modal button{height:43px;width:100%;border:1px solid #3b4b63;background:#1b2738;color:#eaf1fc;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer}
+.modal button:hover{background:#23334a}
+@media(max-width:520px){.page{width:calc(100% - 30px);padding-top:24px}.back{margin-bottom:39px}h1{font-size:29px}.section{padding:22px 0}.method-grid{grid-template-columns:1fr 1fr}.modal{padding:24px 21px}}
+</style>
+</head>
+<body>
+<main class="page">
+  <a class="back" href="https://queenland.my.id/"><span aria-hidden="true">←</span> Kembali</a>
+
+  <header class="heading">
+    <div class="eyebrow">Account services</div>
+    <h1>Penarikan dana</h1>
+    <p class="intro">Masukkan jumlah saldo anda untuk melakukan penarikan.</p>
+  </header>
+
+  <form id="withdrawForm">
+    <section class="section">
+      <h2 class="section-title">Jumlah penarikan</h2>
+      <div class="field">
+        <label class="field-label" for="amount">Nominal</label>
+        <div class="amount-box"><span class="currency">Rp</span><input id="amount" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></div>
+        <div class="helper">Masukkan nominal dalam Rupiah.</div>
+        <div class="quick">
+          <button type="button" data-value="500000">500.000</button>
+          <button type="button" data-value="2.000.000">2.000.000</button>
+          <button type="button" data-value="50.000.000">50.000.000</button>
+          <button type="button" data-value="75.000.000">75.000.000</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Tujuan pencairan</h2>
+      <div class="field">
+        <label class="field-label">Metode pencairan</label>
+        <div class="method-grid">
+          <label class="method"><input type="radio" name="method" value="bank" checked><span>Transfer bank</span></label>
+          <label class="method"><input type="radio" name="method" value="ewallet"><span>E-wallet</span></label>
+        </div>
+      </div>
+      <div class="field" id="bankField">
+        <label class="field-label" for="bank">Nama bank</label>
+        <select id="bank">
+          <option value="">Pilih bank</option>
+          <option>BCA</option><option>BRI</option><option>BNI</option><option>Mandiri</option><option>BSI</option><option>Bank Jago</option><option>SeaBank</option><option>CIMB Niaga</option>
+        </select>
+      </div>
+      <div class="field" id="ewalletField" hidden>
+        <label class="field-label" for="ewallet">Penyedia e-wallet</label>
+        <select id="ewallet">
+          <option value="">Pilih e-wallet</option>
+          <option>DANA</option><option>GoPay</option><option>OVO</option><option>ShopeePay</option><option>LinkAja</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="field-label" for="accountName">Nama pemilik rekening / akun</label>
+        <input class="text-input" id="accountName" type="text" placeholder="Nama sesuai rekening">
+      </div>
+      <div class="field">
+        <label class="field-label" for="accountNumber">Nomor rekening</label>
+        <input class="text-input" id="accountNumber" type="text" inputmode="numeric" placeholder="Masukkan nomor rekening" autocomplete="off">
+      </div>
+    </section>
+
+    <div class="action">
+      <button class="submit" id="withdrawButton" type="button">Tarik</button>
+      <p class="footnote">dana akan masuk paling lambat 1 jam setelah melakukan penarikan</p>
+    </div>
+  </form>
+</main>
+
+<div class="modal-backdrop" id="noticeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-mark">i</div>
+    <h2 id="modalTitle">saldo anda kosong</h2>
+    <p>saldo anda kosong silahkan melakukan deposit terlebih dahulu,untuk melakukan pembelian dan penjualan</p>
+    <button type="button" id="closeModal">Mengerti</button>
+  </div>
+</div>
+
+<script>
+const amount=document.getElementById('amount');
+const formatAmount=value=>{const digits=value.replace(/\D/g,'');return digits?digits.replace(/\B(?=(\d{3})+(?!\d))/g,'.'):''};
+amount.addEventListener('input',()=>amount.value=formatAmount(amount.value));
+document.querySelectorAll('.quick button').forEach(button=>button.addEventListener('click',()=>amount.value=formatAmount(button.dataset.value)));
+
+const bankField=document.getElementById('bankField');
+const ewalletField=document.getElementById('ewalletField');
+document.querySelectorAll('input[name="method"]').forEach(radio=>radio.addEventListener('change',()=>{
+  const isBank=radio.value==='bank'&&radio.checked;
+  bankField.hidden=!isBank;
+  ewalletField.hidden=isBank;
+}));
+
+const modal=document.getElementById('noticeModal');
+document.getElementById('withdrawButton').addEventListener('click',()=>{
+  modal.classList.add('open');
+});
+document.getElementById('withdrawForm').addEventListener('submit',event=>{
+  event.preventDefault();
+  modal.classList.add('open');
+});
+function closeModal(){modal.classList.remove('open')}
+document.getElementById('closeModal').addEventListener('click',closeModal);
+modal.addEventListener('click',event=>{if(event.target===modal)closeModal()});
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closeModal()});
+</script>
+</body>
+</html>
