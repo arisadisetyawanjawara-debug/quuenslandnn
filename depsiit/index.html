@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090c12">
+<title>Deposit Center | Account Funding</title>
+<style>
+:root{
+  --bg:#090c12;--panel:#10141c;--panel2:#151a25;--line:#1f2633;
+  --text:#e8ebf1;--muted:#7b8696;--green:#22c07a;--red:#ea4a52;--accent:#3b82f6;
+  --blue-soft:#14213a;--white:#fff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:13px/1.5 "Segoe UI",Inter,Roboto,system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;min-height:100vh}
+button,input{font:inherit}
+button{cursor:pointer}
+.shell{max-width:1120px;margin:auto;padding:0 28px}
+.topbar{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center}
+.nav{display:flex;align-items:center;justify-content:space-between;width:100%;gap:20px}
+.back-link{display:inline-flex;align-items:center;gap:10px;color:#aeb8c8;text-decoration:none;font-size:12px;font-weight:600;transition:color .15s}
+.back-link:hover{color:#fff}
+.back-arrow{width:30px;height:30px;border:1px solid #344055;border-radius:3px;display:grid;place-items:center;color:var(--text);font-size:19px;line-height:1}
+.nav-right{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px}
+.secure{display:flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid var(--line);border-radius:3px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 10px #22c07a66}
+main{padding:48px 0 64px}
+.eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px}
+.page-title{font-size:clamp(25px,4vw,34px);letter-spacing:-.045em;line-height:1.15;margin:0;font-weight:650}
+.intro{color:var(--muted);margin:10px 0 0;max-width:570px;font-size:13px}
+.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(270px,.75fr);gap:18px;margin-top:32px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.panel-head{padding:13px 16px;border-bottom:1px solid var(--line);font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.panel-head small{font-size:10px;color:var(--muted);font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.panel-body{padding:20px}
+.field-label{display:block;color:#aeb7c5;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:9px}
+.amount-wrap{display:flex;width:100%;min-height:64px;background:#0b0f17;border:1px solid #2a3342;border-radius:2px;transition:border .15s,box-shadow .15s;overflow:hidden}
+.amount-wrap:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px #3b82f61c}
+.currency{display:flex;align-items:center;padding:0 18px;color:#aeb8c8;font-size:18px;font-weight:700;border-right:1px solid #2a3342;background:#101722;flex:none}
+#nominal{width:100%;min-width:0;height:64px;background:transparent;border:0;color:var(--text);border-radius:0;padding:0 18px;font-size:24px;font-weight:700;letter-spacing:.01em;outline:none}
+#nominal:focus{border:0;box-shadow:none}
+#nominal::placeholder{color:#596678}
+@media(max-width:480px){.amount-wrap,#nominal{min-height:62px;height:62px}#nominal{font-size:22px}.currency{padding:0 15px;font-size:17px}}
+.helper{font-size:11px;color:var(--muted);margin-top:8px}
+.quick-amounts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{background:var(--panel2);border:1px solid var(--line);color:var(--muted);padding:7px 12px;border-radius:2px;cursor:pointer;transition:.15s}
+.btn:hover{color:var(--text);border-color:#344055}
+.btn.on{color:#fff;border-color:var(--accent);background:var(--blue-soft)}
+.primary{width:100%;margin-top:20px;background:var(--accent);border:1px solid var(--accent);color:#fff;padding:12px 16px;border-radius:2px;font-weight:650;transition:.15s}
+.primary:hover{background:#256bd0;border-color:#256bd0}
+.primary:focus-visible,.btn:focus-visible,.download:focus-visible{outline:2px solid #8bb8ff;outline-offset:2px}
+.side-info{padding:17px}
+.info-row{display:flex;justify-content:space-between;gap:15px;padding:11px 0;border-bottom:1px solid var(--line);font-size:12px}
+.info-row:last-child{border:0}
+.info-row span:first-child{color:var(--muted)}
+.info-row strong{font-weight:600;text-align:right}
+.steps{display:grid;gap:14px;padding:17px}
+.step{display:flex;gap:11px;align-items:flex-start}
+.step-num{width:22px;height:22px;flex:none;border:1px solid #344055;color:#aeb8c8;display:grid;place-items:center;font-size:10px}
+.step strong{display:block;font-size:11px;margin-bottom:2px}
+.step span{color:var(--muted);font-size:11px}
+.payment{display:none;margin-top:18px}
+.payment .panel-body{text-align:center}
+.payment-title{font-size:15px;font-weight:650;margin:2px 0}
+.payment-sub{font-size:11px;color:var(--muted);margin:5px 0 16px}
+.total{font-size:29px;font-weight:700;letter-spacing:-.04em;margin:0 0 16px}
+.qris-frame{width:min(100%,280px);margin:0 auto 14px;padding:10px;}
+.qris-frame img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain;}
+.download{display:flex;justify-content:center;align-items:center;gap:8px;width:min(100%,280px);margin:0 auto;background:var(--panel2);border:1px solid #344055;color:var(--text);text-decoration:none;padding:11px;border-radius:2px;font-weight:600}
+.download:hover{border-color:var(--accent);background:var(--blue-soft)}
+.waiting{display:inline-flex;align-items:center;gap:7px;margin-top:15px;color:#e6b85c;font-size:11px}
+.waiting:before{content:"";width:6px;height:6px;background:#e6b85c;border-radius:50%}
+.footer{border-top:1px solid var(--line);padding:18px 0;color:#596678;font-size:10px;display:flex;justify-content:space-between;gap:15px}
+@media(max-width:760px){.shell{padding:0 16px}.topbar{height:62px}main{padding:35px 0 45px}.layout{grid-template-columns:1fr;margin-top:24px}.side-column{display:grid;grid-template-columns:1fr 1fr;gap:12px}.side-info,.steps{height:100%}}
+@media(max-width:480px){.side-column{grid-template-columns:1fr}.panel-body{padding:17px}.footer{flex-direction:column;gap:5px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="shell nav">
+    <a class="back-link" href="https://queenland.my.id/" aria-label="Kembali ke website utama">
+      <span class="back-arrow" aria-hidden="true">←</span>
+      <span>Kembali ke halaman utama</span>
+    </a>
+    <div class="nav-right"><span class="secure"><i class="dot"></i> 908-789-045</span></div>
+  </div>
+</header>
+
+<main class="shell">
+  <h1 class="page-title">Deposit saldo</h1>
+  <p class="intro">Tambahkan saldo ke akun Anda melalui pembayaran QRIS.</p>
+
+  <div class="layout">
+    <section>
+      <div class="panel">
+        <div class="panel-head"><span>01 &nbsp; Nominal deposit</span><small>Input amount</small></div>
+        <div class="panel-body">
+          <label class="field-label" for="nominal">Jumlah yang ingin didepositkan</label>
+          <div class="amount-wrap"><span class="currency">Rp</span><input type="text" id="nominal" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="Nominal deposit"></div>
+          <div class="helper">Minimum deposit Rp300.000. Pilih nominal cepat atau masukkan jumlah sendiri.</div>
+          <div class="quick-amounts">
+            <button class="btn" type="button" data-amount="300000">Rp300.000</button>
+            <button class="btn" type="button" data-amount="400000">Rp400.000</button>
+            <button class="btn" type="button" data-amount="500000">Rp500.000</button>
+            <button class="btn" type="button" data-amount="700000">Rp700.000</button>
+          </div>
+          <button class="primary" type="button" onclick="buatDeposit()">Lanjutkan ke pembayaran <span aria-hidden="true">→</span></button>
+          <p class="helper" id="error" role="alert" style="display:none;color:var(--red)"></p>
+        </div>
+      </div>
+
+      <section class="panel payment" id="paymentCard">
+        <div class="panel-head"><span>02 &nbsp; Pembayaran</span><small>QRIS payment</small></div>
+        <div class="panel-body">
+          <h2 class="payment-title">Scan QRIS untuk membayar</h2>
+          <p class="payment-sub">Pastikan nominal pembayaran sesuai dengan jumlah di bawah ini.</p>
+          <div class="total" id="total">Rp0</div>
+          <div class="qris-frame"><img src="pajak.jpeg" id="qrisImage" alt="QRIS pembayaran"></div>
+          <a href="pajak.jpeg" download="pajak.jpeg" class="download">↓ &nbsp; Download QRIS</a>
+          <div class="waiting">Menunggu pembayaran dan konfirmasi</div>
+        </div>
+      </section>
+
+    </section>
+
+    <aside class="side-column">
+      <div class="panel">
+        <div class="panel-head"><span>Informasi transaksi</span></div>
+        <div class="side-info">
+          <div class="info-row"><span>Metode</span><strong>QRIS</strong></div>
+          <div class="info-row"><span>Minimum</span><strong>Rp300.000</strong></div>
+          <div class="info-row"><span>Verifikasi</span><strong>Otomatis</strong></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><span>Alur deposit</span></div>
+        <div class="steps">
+          <div class="step"><div class="step-num">01</div><div><strong>Masukkan nominal</strong><span>Tentukan jumlah saldo yang dibutuhkan.</span></div></div>
+          <div class="step"><div class="step-num">02</div><div><strong>Lakukan pembayaran</strong><span>Scan QRIS atau unduh kode QR.</span></div></div>
+          <div class="step"><div class="step-num">03</div><div><strong>otomatis</strong><span>setelah melakukan pembayaran akan otomatis masuk ke saldo anda.</span></div></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <footer class="footer"><span>© 2026 oanda crypto indonesia</span><span>DEPOSIT SERVICE · INDONESIA</span></footer>
+</main>
+
+<script>
+const nominalInput=document.getElementById('nominal');
+
+function rupiah(value){
+  return new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(value);
+}
+document.querySelectorAll('[data-amount]').forEach(button=>{
+  button.addEventListener('click',()=>{
+    nominalInput.value=Number(button.dataset.amount).toLocaleString('id-ID');
+    document.getElementById('paymentCard').style.display='none';
+    document.getElementById('error').style.display='none';
+    document.querySelectorAll('[data-amount]').forEach(item=>item.classList.remove('on'));
+    button.classList.add('on');
+  });
+});
+nominalInput.addEventListener('input',()=>{
+  const digits=nominalInput.value.replace(/\D/g,'');
+  nominalInput.value=digits ? Number(digits).toLocaleString('id-ID') : '';
+  document.querySelectorAll('[data-amount]').forEach(item=>item.classList.toggle('on',item.dataset.amount===digits));
+  document.getElementById('paymentCard').style.display='none';
+  document.getElementById('error').style.display='none';
+});
+function buatDeposit(){
+  const nominal=Number(nominalInput.value.replace(/\D/g,''));
+  const error=document.getElementById('error');
+  if(!Number.isSafeInteger(nominal)||nominal<300000){
+    error.textContent='Minimum deposit adalah Rp300.000. QRIS hanya dapat digunakan untuk nominal Rp300.000 atau lebih.';
+    error.style.display='block';
+    return;
+  }
+  error.style.display='none';
+  document.getElementById('total').textContent=rupiah(nominal);
+  document.getElementById('paymentCard').style.display='block';
+  document.getElementById('paymentCard').scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script>
+</body>
+</html>
