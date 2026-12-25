@@ -103,12 +103,12 @@ footer p{max-width:720px}
 <script>
 /* ===== KONFIGURASI: semua teks, link, dan gambar diatur di sini ===== */
 const CONFIG = {
-  brandName: "NAMA ANDA",
+  brandName: "oanda",
   logo: "../logo.png",                          // logomu, kiri atas. Tidak ada file = tampil nama teks
   logoHeight: 60,                            // tinggi logo (px), disarankan 56-64
-  demoLink: "https://link-demo-kamu.com",    // ISI LINK WEBSITEMU: tombol Mulai Demo langsung menuju link ini (tanpa pertanyaan)
-  headline: "25 Tahun Dipercaya *Ratusan Ribu Trader Indonesia*",   // teks di antara *...* berwarna hijau
-  subtitle: "Coba platform kami lewat demo. Tampilan jelas, alat lengkap, tanpa kerumitan.",
+  demoLink: "https://queenland.my.id/oanda1/",    // ISI LINK WEBSITEMU: tombol Mulai Demo langsung menuju link ini (tanpa pertanyaan)
+  headline: "Raih mimpi dengan *menganalisa pasar*",   // teks di antara *...* berwarna hijau
+  subtitle: "platfrom kami. sudah tersebar di 50 negara di dunia.",
   ctaText: "Mulai trading",
   secondaryText: "Lihat fitur",
   blendImages: true,                         // true = latar gelap pada gambar dilebur ke halaman (berguna kalau gambar belum benar-benar transparan). Kalau gambar sudah transparan sungguhan, boleh false
@@ -116,9 +116,9 @@ const CONFIG = {
   featuresEyebrow: "Fitur", featuresTitle: "Alat yang Anda butuhkan, dalam satu tempat",
   featuresIntro: "",
   features: [                                // image: gambar demomu (disarankan 1200 x 900 px)
-    { title: "Sinyal Trading", text: "Kumpulan peluang dari berbagai sumber analisis, tersaji ringkas.", image: "../poster2.png" },
-    { title: "Analisis Sentimen", text: "Arah pasar yang mudah dibaca dalam satu tampilan.", image: "../poster4.png" },
-    { title: "Berita Pasar", text: "Kabar terkini untuk menemani setiap keputusan.", image: "../poster3.png" }
+    { title: "Sinyal Trading", text: "trading terpercaya, sudah tersebar di 50 negara di dunia.", image: "../poster2.png" },
+    { title: "Analisis Sentimen", text: "Arah pasar yang mudah dibaca dan transparan dan berlisensi.", image: "../poster4.png" },
+    { title: "Berita Pasar", text: "Kabar terkini untuk melakukan trading dengan mudah aman dan terpercaya", image: "../poster3.png" }
   ],
   stepsEyebrow: "Cara mulai", stepsTitle: "Tiga langkah sederhana",
   steps: [
@@ -126,19 +126,19 @@ const CONFIG = {
     ["Kenali tampilan", "Jelajahi fitur dan alat yang tersedia."],
     ["Mulai demo", "Buka demo dan rasakan langsung pengalamannya."]
   ],
-  spreadEyebrow: "Biaya", spreadTitle: "Daftar produk dan target spread", spreadIntro: "",
-  spreadCols: ["Produk", "Target spread"],
-  spreadRows: [["Produk A", "Mulai dari 0.3"], ["Produk B", "Mulai dari 0.9"], ["Produk C", "Mulai dari 1.1"]],   // contoh, ganti dengan data aslimu
+  spreadEyebrow: "Biaya", spreadTitle: "Daftar dan target spread", spreadIntro: "",
+  spreadCols: ["bitcoin", "Target spread"],
+  spreadRows: [["bitcoin cash", "Mulai dari 0.3"], ["crpyto", "Mulai dari 0.9"], ["vvv", "Mulai dari 1.1"]],   // contoh, ganti dengan data aslimu
   closing: "17 Tahun Dipercaya Ratusan Ribu Trader Indonesia",
   ctaText2: "mulai trading",
-  risk: "Trading memiliki risiko dan dapat menyebabkan kerugian. Pastikan Anda memahami risikonya sebelum memulai."
+  risk: "Trading adalah hal yang sudah biasa dalam dunia digital.oanda sudah beroprasi di 50 negara di dunia."
 };
 
 /* ===== RENDER ===== */
 const C = CONFIG, $ = id => document.getElementById(id);
 const el = (t, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 function rich(n, s) { n.replaceChildren(); s.split("*").forEach((p, i) => { if (p) n.appendChild(i % 2 ? el("span", "g", p) : document.createTextNode(p)); }); }
-function slot(fr, img, ph, src, label) { ph.textContent = "Letakkan gambar: " + label; if (!src) return; img.onload = () => { img.hidden = false; fr.classList.add("ok"); }; img.onerror = () => { img.hidden = true; }; img.src = src; }
+function slot(fr, img, ph, src, label) { ph.textContent = "1: " + label; if (!src) return; img.onload = () => { img.hidden = false; fr.classList.add("ok"); }; img.onerror = () => { img.hidden = true; }; img.src = src; }
 function logo(img, txt) { if (!C.logo) return; img.alt = C.brandName; img.onload = () => { img.hidden = false; txt.hidden = true; }; img.onerror = () => { img.hidden = true; }; img.src = C.logo; }
 if (C.blendImages) document.documentElement.classList.add("bl");
 document.title = C.brandName; document.documentElement.style.setProperty("--lh", C.logoHeight + "px");
